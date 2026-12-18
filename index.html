@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lighting="night">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>净莲电子佛堂 · 绿度母殿 | Lotus Sanctuary</title>
+  <meta name="description" content="净莲电子佛堂（Lotus Sanctuary）是一座电影级沉浸式在线电子佛庙。首座开放绿度母殿，支持诚心上香、供酥油灯、聆听佛曲禅音、摇签掷筊求签与 108 遍念咒计数。">
+  <meta name="theme-color" content="#080c0a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/ui/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="design-system/lotus-sanctuary/tokens.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/stage.css">
+  <link rel="stylesheet" href="src/styles/dock.css">
+  <link rel="stylesheet" href="src/styles/modals.css">
+  <link rel="stylesheet" href="src/styles/responsive.css">
+</head>
+<body>
+  <!-- Full-Bleed 2.5D Cinematic Sanctuary Stage -->
+  <main id="sanctuary-stage" class="sanctuary-stage" aria-label="绿度母殿圣像舞台">
+    <div class="stage-backdrop-wrap">
+      <div class="stage-breath">
+        <picture class="stage-layer stage-layer--night">
+          <source id="src-night-mobile" media="(max-width: 768px)" srcset="assets/temples/green-tara/sanctuary-mobile-night.jpg">
+          <img id="img-night" src="assets/temples/green-tara/sanctuary-desktop-night.jpg" alt="绿度母殿古刹禅影圣像" fetchpriority="high">
+        </picture>
+        <picture class="stage-layer stage-layer--morning">
+          <source id="src-morning-mobile" media="(max-width: 768px)" srcset="assets/temples/green-tara/sanctuary-mobile-morning.jpg">
+          <img id="img-morning" src="assets/temples/green-tara/sanctuary-desktop-morning.jpg" alt="绿度母殿晨光净土圣像" loading="eager">
+        </picture>
+      </div>
+    </div>
+
+    <!-- Rotating Sacred Mandala Halo -->
+    <div id="stage-halo" class="stage-halo" aria-hidden="true">
+      <img id="img-halo" src="assets/ui/mandala-halo.jpg" alt="">
+    </div>
+
+    <!-- Foreground Interactive Altar (Bronze Censer + Incense + 7 Butter Lamps) -->
+    <section class="altar-foreground" aria-label="佛前供桌">
+      <div class="altar-shelf-glow" aria-hidden="true"></div>
+      <div class="altar-arrangement">
+        <div id="lamps-row" class="lamps-row" aria-label="七盏酥油灯"></div>
+
+        <button id="censer-trigger" type="button" class="censer-wrap" aria-label="点击香炉诚心上香">
+          <div id="ignition-flare" class="ignition-flare" aria-hidden="true"></div>
+          <div id="incense-bed" class="incense-bed" aria-hidden="true"></div>
+          <img id="img-censer" class="censer-img" src="assets/temples/green-tara/censer-bronze.png" alt="古铜莲花三足香炉">
+        </button>
+      </div>
+    </section>
+
+    <!-- Real-Time Atmospheric FX Canvas -->
+    <canvas id="stage-fx-canvas" class="stage-fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Cinema Edge Vignette -->
+    <div class="stage-vignette" aria-hidden="true"></div>
+  </main>
+
+  <!-- Floating Mantra Subtitle Ribbon -->
+  <div id="mantra-ribbon" class="mantra-ribbon" aria-live="polite">
+    <p id="mantra-zh" class="mantra-zh">嗡 达咧 都达咧 都咧 娑哈</p>
+    <p id="mantra-sanskrit" class="mantra-sanskrit">Oṃ Tāre Tuttāre Ture Svāhā</p>
+  </div>
+
+  <!-- Top Minimal Header -->
+  <header class="top-bar">
+    <button id="btn-open-temples" type="button" class="hall-switcher-btn" aria-haspopup="dialog" aria-controls="drawer-temples">
+      <span class="hall-emblem" data-icon="lotus"></span>
+      <span class="hall-meta">
+        <h1 id="hall-name" class="hall-name">绿度母殿</h1>
+        <span id="hall-sub" class="hall-sub">翠莲古刹 · 净莲佛堂</span>
+      </span>
+      <span data-icon="chevronDown"></span>
+    </button>
+
+    <div class="top-actions">
+      <button id="btn-toggle-lighting" type="button" class="top-pill-btn" aria-label="切换古刹禅影与晨光净土光影">
+        <span id="lighting-icon" data-icon="sun"></span>
+        <span id="lighting-label" class="pill-label">晨光净土</span>
+      </button>
+      <button id="btn-open-ledger" type="button" class="top-pill-btn" aria-label="打开祈愿功德簿" aria-haspopup="dialog" aria-controls="drawer-ledger">
+        <span data-icon="ledger"></span>
+        <span class="pill-label">功德簿</span>
+      </button>
+      <button id="btn-toggle-zen" type="button" class="top-pill-btn" aria-label="进入清净模式（隐藏界面，快捷键 H）" title="清净模式 (H)">
+        <span data-icon="eyeOff"></span>
+        <span class="pill-label">清净</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Active Incense Timer Pill -->
+  <div id="incense-status-pill" class="incense-status-pill" aria-live="polite">
+    <span class="incense-status-dot" aria-hidden="true"></span>
+    <span id="incense-status-text"></span>
+  </div>
+
+  <!-- Compact Floating Chant / Wooden Fish Bar -->
+  <aside id="chant-bar" class="chant-bar" aria-label="念咒与木鱼计数" aria-hidden="true">
+    <div class="chant-bar-head">
+      <div class="chant-mode-switch" role="group" aria-label="切换法器音色">
+        <button id="btn-inst-mokugyo" type="button" class="chant-mode-btn is-active">木鱼</button>
+        <button id="btn-inst-bowl" type="button" class="chant-mode-btn">颂钵</button>
+      </div>
+      <button id="btn-close-chant" type="button" class="btn-icon-round" style="width:34px;height:34px" aria-label="收起念咒栏" data-icon="close"></button>
+    </div>
+    <div class="chant-body">
+      <button id="btn-chant-tap" type="button" class="chant-tap-btn" aria-label="敲击法器并念咒加一">
+        <svg class="chant-ring" viewBox="0 0 84 84" aria-hidden="true">
+          <circle class="chant-ring-bg" cx="42" cy="42" r="38"></circle>
+          <circle id="chant-ring-fg" class="chant-ring-fg" cx="42" cy="42" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
+        </svg>
+        <span id="chant-tap-icon" data-icon="mokugyo"></span>
+      </button>
+      <div class="chant-stats">
+        <div class="chant-count-big"><span id="chant-bead-num" style="font-size:inherit;color:inherit;font-weight:inherit">0</span> <span>/ 108 遍</span></div>
+        <div id="chant-subline" class="chant-subline">今日 0 遍 · 圆满 0 串</div>
+        <div class="chant-hint">轻触法器或按空格键计数</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Floating Ritual Dock -->
+  <nav class="ritual-dock-wrap" aria-label="礼佛仪轨栏">
+    <div class="ritual-dock">
+      <button id="dock-incense" type="button" class="dock-btn" aria-haspopup="dialog" aria-controls="modal-incense">
+        <span data-icon="incense"></span>
+        <span>上香</span>
+        <span class="dock-dot" aria-hidden="true"></span>
+      </button>
+      <button id="dock-lamps" type="button" class="dock-btn" aria-haspopup="dialog" aria-controls="modal-lamps">
+        <span data-icon="lamp"></span>
+        <span>供灯</span>
+        <span id="dock-lamps-badge" class="dock-badge" aria-hidden="true">0</span>
+      </button>
+      <button id="dock-lots" type="button" class="dock-btn dock-btn--featured" aria-haspopup="dialog" aria-controls="modal-lots">
+        <span data-icon="lots"></span>
+        <span>求签</span>
+      </button>
+      <button id="dock-chant" type="button" class="dock-btn" aria-expanded="false" aria-controls="chant-bar">
+        <span data-icon="chant"></span>
+        <span>念咒</span>
+      </button>
+      <button id="dock-audio" type="button" class="dock-btn" aria-haspopup="dialog" aria-controls="drawer-audio">
+        <span data-icon="music"></span>
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>佛曲</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Zen Mode Quiet Exit Button -->
+  <button id="btn-exit-zen" type="button" class="zen-exit-btn" aria-label="退出清净模式">
+    <span data-icon="eye"></span>
+    <span>显示仪轨</span>
+  </button>
+
+  <!-- Poetic Toast Banner -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- ========== MODAL: 上香礼佛 ========== -->
+  <div id="modal-incense" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="incense-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="incense-modal-title" class="modal-title">诚心上香</h2>
+          <p class="modal-subtitle">一炷心香通十方，祈愿心语仅保存在本机浏览器</p>
+        </div>
+        <button type="button" class="btn-icon-round" data-close-modal aria-label="关闭上香窗口" data-icon="close"></button>
+      </div>
+      <div class="modal-body scroll-area">
+        <div id="incense-options" class="incense-grid" role="radiogroup" aria-label="选择香品"></div>
+        <label class="field-label" for="incense-wish">祈愿心语（选填）</label>
+        <textarea id="incense-wish" class="field-textarea" rows="3" maxlength="140" placeholder="例如：愿家人身心安康，工作顺遂，心中常怀平静与善意……"></textarea>
+        <p class="field-hint">香支点燃后将在香炉中缓缓燃短并缭绕升烟，刷新页面亦会保留燃烧状态。</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal>稍后再敬</button>
+        <button id="btn-confirm-incense" type="button" class="btn-primary">敬香礼佛</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: 供酥油灯 ========== -->
+  <div id="modal-lamps" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lamps-modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="lamps-modal-title" class="modal-title">佛前供灯</h2>
+          <p class="modal-subtitle">一灯能除千年暗，选择一盏或多盏酥油灯点亮祈福</p>
+        </div>
+        <button type="button" class="btn-icon-round" data-close-modal aria-label="关闭供灯窗口" data-icon="close"></button>
+      </div>
+      <div class="modal-body scroll-area">
+        <div id="lamp-slot-list" class="lamp-grid-preview" role="group" aria-label="选择七盏灯位"></div>
+        <label class="field-label" for="lamp-wish">点亮心愿（选填，将附于所选灯盏）</label>
+        <input id="lamp-wish" type="text" class="field-input" maxlength="40" placeholder="例如：愿父母平安喜乐">
+        <p id="lamp-selected-note" class="field-hint">你也可以直接点击供桌上的任意黄铜灯盏。</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-light-all-lamps" type="button" class="btn-secondary">七灯齐明</button>
+        <button id="btn-confirm-lamp" type="button" class="btn-primary">点亮此灯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: 诚心求签 ========== -->
+  <div id="modal-lots" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lots-modal-title" aria-hidden="true">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="lots-modal-title" class="modal-title">绿度母灵感签</h2>
+          <p id="lots-modal-subtitle" class="modal-subtitle">静心合十，默念姓名与所问之事</p>
+        </div>
+        <button type="button" class="btn-icon-round" data-close-modal aria-label="关闭求签窗口" data-icon="close"></button>
+      </div>
+      <div id="lots-modal-body" class="modal-body scroll-area">
+        <!-- Step 1: Intention -->
+        <div id="lot-step-1" class="lot-step is-active">
+          <p class="field-label">请选择所问方向</p>
+          <div id="lot-topics" class="topic-chips" role="radiogroup" aria-label="所问方向"></div>
+          <label class="field-label" for="lot-question">心中所问（选填，仅存本机）</label>
+          <input id="lot-question" type="text" class="field-input" maxlength="80" placeholder="例如：近期是否适合推进新的计划？">
+          <div class="toggle-row">
+            <div>
+              <div>开启传统掷筊确认</div>
+              <div class="field-hint" style="margin-top:0.12rem">摇出签支后掷杯请示（圣杯应允开签，亦可随时跳过）</div>
+            </div>
+            <label class="toggle-switch">
+              <input id="toggle-moon-blocks" type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div style="display:flex;justify-content:center;margin-top:1.35rem">
+            <button id="btn-start-shake" type="button" class="btn-primary">净手捧筒</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Shake Cylinder -->
+        <div id="lot-step-2" class="lot-step">
+          <div class="cylinder-stage">
+            <button id="btn-shake-cylinder" type="button" class="cylinder-btn" aria-label="点击或按住摇动竹签筒">
+              <div class="rising-slip" aria-hidden="true"></div>
+              <img class="cylinder-img" src="assets/ui/lot-cylinder.png" alt="古铜包边竹签筒">
+            </button>
+            <div class="shake-progress" aria-hidden="true">
+              <div id="shake-progress-fill" class="shake-progress-fill"></div>
+            </div>
+            <p id="shake-status-text" class="modal-subtitle" style="font-size:0.9rem;color:var(--color-foreground)">连续轻触、按住签筒或按空格键摇签</p>
+            <div style="display:flex;gap:0.65rem;margin-top:1rem">
+              <button id="btn-lot-back" type="button" class="btn-secondary">重选所问</button>
+              <button id="btn-auto-shake" type="button" class="btn-primary">诚心摇签</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Moon Blocks (掷筊) -->
+        <div id="lot-step-3" class="lot-step">
+          <div class="blocks-stage">
+            <p id="pending-lot-label" class="font-serif" style="color:var(--color-gold);letter-spacing:0.2em;font-size:1rem">已求得第 一 签 · 请掷筊请示</p>
+            <div id="blocks-arena" class="blocks-arena" aria-live="polite"></div>
+            <div id="blocks-verdict" class="blocks-verdict"></div>
+            <p id="blocks-message" class="modal-subtitle" style="max-width:380px;margin-top:0.3rem;line-height:1.65">轻触下方按钮抛掷筊杯，得「圣杯（一阳一阴）」即示此签相应。</p>
+            <div id="blocks-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem;margin-top:1.15rem"></div>
+          </div>
+        </div>
+
+        <!-- Step 4: Scroll Reveal -->
+        <div id="lot-step-4" class="lot-step">
+          <div id="lot-scroll-container"></div>
+          <div class="lot-scroll-actions">
+            <button id="btn-export-lot-png" type="button" class="btn-primary">
+              <span data-icon="download"></span>
+              <span>保存高清签卡</span>
+            </button>
+            <button id="btn-redraw-lot" type="button" class="btn-secondary">
+              <span data-icon="refresh"></span>
+              <span>再求一签</span>
+            </button>
+            <button type="button" class="btn-secondary" data-close-modal>收起</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DRAWER: 佛曲与禅音 ========== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <aside id="drawer-audio" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="audio-drawer-title" aria-hidden="true">
+    <div class="modal-header">
+      <div>
+        <h2 id="audio-drawer-title" class="modal-title">佛曲禅音</h2>
+        <p class="modal-subtitle">内置零版权离线禅乐 · 支持导入本地 MP3</p>
+      </div>
+      <button type="button" class="btn-icon-round" data-close-drawer aria-label="关闭佛曲抽屉" data-icon="close"></button>
+    </div>
+    <div class="modal-body scroll-area">
+      <div class="drawer-now-playing">
+        <div class="track-main">
+          <div id="now-playing-title" class="track-title">绿度母禅韵 · 翠莲心声</div>
+          <div id="now-playing-state" class="track-sub">已暂停 · 点击播放静心聆听</div>
+        </div>
+        <button id="btn-audio-toggle" type="button" class="btn-primary" style="padding:0 1rem;min-width:48px" aria-label="播放或暂停佛曲" data-icon="play"></button>
+      </div>
+
+      <p class="section-label-sm">内置禅乐</p>
+      <div id="builtin-track-list" class="track-list"></div>
+
+      <p class="section-label-sm">我的本地佛曲</p>
+      <div id="custom-track-list" class="track-list"></div>
+      <div class="upload-box">
+        <label class="upload-label" for="input-audio-upload">
+          <span data-icon="upload"></span>
+          <span>导入本地 MP3 / WAV / M4A 唱诵</span>
+        </label>
+        <input id="input-audio-upload" type="file" accept="audio/*" class="sr-only">
+        <p class="field-hint">音频仅保存在你的本机浏览器 IndexedDB 中，不会上传至任何服务器。</p>
+      </div>
+
+      <div class="mixer-block">
+        <div class="slider-row">
+          <label for="slider-master-vol">主音量</label>
+          <input id="slider-master-vol" type="range" min="0" max="100" value="65">
+          <span id="val-master-vol" class="slider-val">65%</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-rain-vol">禅院细雨</label>
+          <input id="slider-rain-vol" type="range" min="0" max="100" value="0">
+          <span id="val-rain-vol" class="slider-val">0%</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== DRAWER: 祈愿功德簿 ========== -->
+  <aside id="drawer-ledger" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="ledger-drawer-title" aria-hidden="true">
+    <div class="modal-header">
+      <div>
+        <h2 id="ledger-drawer-title" class="modal-title">祈愿功德簿</h2>
+        <p class="modal-subtitle">所有记录仅存于本机浏览器，私密安妥</p>
+      </div>
+      <button type="button" class="btn-icon-round" data-close-drawer aria-label="关闭功德簿" data-icon="close"></button>
+    </div>
+    <div class="modal-body scroll-area">
+      <div class="ledger-summary-grid">
+        <div class="ledger-stat">
+          <div id="stat-incense" class="ledger-stat-val">0</div>
+          <div class="ledger-stat-label">敬香次数</div>
+        </div>
+        <div class="ledger-stat">
+          <div id="stat-lamps" class="ledger-stat-val">0</div>
+          <div class="ledger-stat-label">供灯盏数</div>
+        </div>
+        <div class="ledger-stat">
+          <div id="stat-chant" class="ledger-stat-val">0</div>
+          <div class="ledger-stat-label">念咒总数</div>
+        </div>
+      </div>
+
+      <div class="ledger-tabs" role="tablist">
+        <button id="tab-ledger-incense" type="button" class="ledger-tab is-active" role="tab" aria-selected="true">香火与灯愿</button>
+        <button id="tab-ledger-lots" type="button" class="ledger-tab" role="tab" aria-selected="false">历史签文</button>
+      </div>
+
+      <div id="ledger-list"></div>
+    </div>
+  </aside>
+
+  <!-- ========== DRAWER: 诸佛宝殿切换 ========== -->
+  <aside id="drawer-temples" class="drawer-panel drawer-panel--left" role="dialog" aria-modal="true" aria-labelledby="temples-drawer-title" aria-hidden="true">
+    <div class="modal-header">
+      <div>
+        <h2 id="temples-drawer-title" class="modal-title">诸佛宝殿</h2>
+        <p class="modal-subtitle">净莲电子佛堂 · Lotus Sanctuary</p>
+      </div>
+      <button type="button" class="btn-icon-round" data-close-drawer aria-label="关闭宝殿列表" data-icon="close"></button>
+    </div>
+    <div class="modal-body scroll-area">
+      <div id="temple-card-list"></div>
+      <p class="field-hint" style="margin-top:0.8rem;line-height:1.65">本网站采用数据驱动的多佛殿架构：后续只需补充圣像素材与签文 JSON，即可在「诸佛宝殿」中无缝新增下一座殿堂。</p>
+    </div>
+  </aside>
+
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

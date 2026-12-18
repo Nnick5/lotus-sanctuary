@@ -1,0 +1,40 @@
+{
+  "tracks": [
+    {
+      "id": "tara-lotus",
+      "title": "绿度母禅韵 · 翠莲心声",
+      "subtitle": "内置禅乐 · D宫五声与颂钵泛音",
+      "type": "synth",
+      "preset": "taraLotus",
+      "durationLabel": "循环播放",
+      "showMantra": true
+    },
+    {
+      "id": "mountain-bell",
+      "title": "空山梵钟 · 暮鼓晨钟",
+      "subtitle": "内置禅乐 · 悠远铜钟与古殿清风",
+      "type": "synth",
+      "preset": "mountainBell",
+      "durationLabel": "循环播放",
+      "showMantra": true
+    },
+    {
+      "id": "himalaya-bowl",
+      "title": "喜马拉雅颂钵 · 净心共振",
+      "subtitle": "内置禅乐 · 多重泛音铜钵冥想",
+      "type": "synth",
+      "preset": "himalayaBowl",
+      "durationLabel": "循环播放",
+      "showMantra": true
+    },
+    {
+      "id": "bamboo-rain",
+      "title": "幽林禅雨 · 静夜听泉",
+      "subtitle": "内置禅乐 · 细雨疏磬伴心安住",
+      "type": "synth",
+      "preset": "bambooRain",
+      "durationLabel": "循环播放",
+      "showMantra": false
+    }
+  ]
+}

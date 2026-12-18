@@ -1,0 +1,1188 @@
+/* Modals, Slide-Over Drawers, Fortune Scroll, 3D Moon Blocks & Chant Bar */
+
+/* Overlay Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(3, 6, 5, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-gentle), visibility var(--dur-base) ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  position: relative;
+  width: min(100%, 500px);
+  max-height: min(88dvh, 760px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(165deg, rgba(16, 26, 21, 0.96) 0%, rgba(8, 13, 10, 0.97) 100%);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-modal);
+  transform: translateY(14px) scale(0.97);
+  transition: transform var(--dur-base) var(--ease-calm);
+  overflow: hidden;
+}
+
+.modal-backdrop.is-open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-card--wide {
+  width: min(100%, 600px);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-gold-bright);
+}
+
+.modal-subtitle {
+  font-size: 0.82rem;
+  color: var(--color-muted-foreground);
+  margin-top: 0.18rem;
+  letter-spacing: 0.04em;
+}
+
+.modal-body {
+  padding: 1.25rem 1.4rem 1.45rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  padding: 0.95rem 1.4rem 1.25rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+/* Slide-Over Drawers (Audio, Ledger, Temple Switcher) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: rgba(3, 6, 5, 0.56);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) ease, visibility var(--dur-base) ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: calc(var(--z-drawer) + 1);
+  width: min(100vw, 400px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(175deg, rgba(14, 23, 18, 0.96) 0%, rgba(7, 11, 9, 0.98) 100%);
+  border-left: 1px solid var(--color-border);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
+  transform: translateX(100%);
+  transition: transform 380ms var(--ease-calm);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.drawer-panel--left {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid var(--color-border);
+  box-shadow: 20px 0 60px rgba(0, 0, 0, 0.7);
+  transform: translateX(-100%);
+}
+
+.drawer-panel.is-open {
+  transform: translateX(0);
+}
+
+/* Form Controls */
+.field-label {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--color-muted-foreground);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.field-textarea,
+.field-input {
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.04);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+
+.field-textarea:focus,
+.field-input:focus {
+  border-color: var(--color-gold);
+  background: rgba(242, 236, 225, 0.07);
+}
+
+.field-hint {
+  font-size: 0.76rem;
+  color: var(--color-subtle-foreground);
+  margin-top: 0.38rem;
+}
+
+/* Incense Selector Cards */
+.incense-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.incense-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.32rem;
+  padding: 0.9rem 0.55rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-calm);
+}
+
+.incense-option:hover {
+  border-color: var(--color-border);
+  background: rgba(212, 175, 106, 0.07);
+}
+
+.incense-option.is-selected {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 106, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 106, 0.25);
+}
+
+.incense-swatch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  margin-bottom: 0.2rem;
+}
+
+.incense-swatch span {
+  display: block;
+  width: 3px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--swatch-color, #8b633c);
+  position: relative;
+}
+
+.incense-swatch span::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: #ff7c34;
+}
+
+.incense-option-name {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  letter-spacing: 0.08em;
+}
+
+.incense-option-meta {
+  font-size: 0.74rem;
+  color: var(--color-gold);
+}
+
+.incense-option-tag {
+  font-size: 0.72rem;
+  color: var(--color-subtle-foreground);
+}
+
+/* Butter Lamp Offering Modal */
+.lamp-grid-preview {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.lamp-slot-chip {
+  min-width: 70px;
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(242, 236, 225, 0.04);
+  font-size: 0.78rem;
+  color: var(--color-muted-foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: all var(--dur-fast) ease;
+}
+
+.lamp-slot-chip.is-lit {
+  border-color: rgba(255, 206, 110, 0.55);
+  background: rgba(255, 186, 72, 0.14);
+  color: var(--color-gold-bright);
+}
+
+.lamp-slot-chip.is-selected {
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 0 0 1px var(--color-gold);
+}
+
+/* Fortune Lot Steps */
+.lot-step {
+  display: none;
+}
+
+.lot-step.is-active {
+  display: block;
+  animation: fade-up 340ms var(--ease-calm);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+}
+
+.topic-chip {
+  min-height: 40px;
+  padding: 0.4rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-subtle);
+  background: rgba(242, 236, 225, 0.04);
+  font-size: 0.86rem;
+  color: var(--color-muted-foreground);
+  transition: all var(--dur-fast) ease;
+}
+
+.topic-chip:hover {
+  border-color: var(--color-border);
+  color: var(--color-foreground);
+}
+
+.topic-chip.is-selected {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 106, 0.18);
+  color: var(--color-gold-bright);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  margin-top: 1rem;
+  font-size: 0.86rem;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(242, 236, 225, 0.16);
+  border: 1px solid var(--color-border);
+  transition: background var(--dur-fast) ease;
+  cursor: pointer;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-foreground);
+  transform: translateY(-50%);
+  transition: transform var(--dur-fast) var(--ease-calm), background var(--dur-fast) ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--color-primary);
+  border-color: var(--color-gold);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translate(20px, -50%);
+  background: var(--color-gold-bright);
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Bamboo Cylinder Shake Stage */
+.cylinder-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.4rem 0 0.6rem;
+}
+
+.cylinder-btn {
+  position: relative;
+  width: 180px;
+  height: 268px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+}
+
+.cylinder-btn::before {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 106, 0.16) 0%, rgba(212, 175, 106, 0.04) 45%, transparent 72%);
+  pointer-events: none;
+}
+
+.cylinder-img {
+  height: 238px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.8));
+  transform-origin: 50% 84%;
+  transition: transform 140ms ease;
+}
+
+.cylinder-btn.is-shaking .cylinder-img {
+  animation: cylinder-shake 220ms ease-in-out infinite;
+}
+
+@keyframes cylinder-shake {
+  0% { transform: rotate(-9deg) translateY(0); }
+  25% { transform: rotate(8deg) translateY(-10px); }
+  50% { transform: rotate(-7deg) translateY(-2px); }
+  75% { transform: rotate(10deg) translateY(-12px); }
+  100% { transform: rotate(-9deg) translateY(0); }
+}
+
+.rising-slip {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 14px;
+  height: 88px;
+  transform: translateX(-50%) translateY(44px);
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(to bottom, #b83b2a 0%, #b83b2a 18%, #d7b278 20%, #b5894f 100%);
+  box-shadow: 0 4px 16px rgba(240, 213, 156, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 650ms var(--ease-calm), opacity 400ms ease;
+}
+
+.cylinder-btn.is-popped .rising-slip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-22px) rotate(-4deg);
+}
+
+.shake-progress {
+  width: min(260px, 80%);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(242, 236, 225, 0.1);
+  overflow: hidden;
+  margin: 0.9rem 0 0.55rem;
+}
+
+.shake-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-gold-bright));
+  border-radius: 999px;
+  transition: width 160ms ease;
+}
+
+/* Moon Blocks (掷筊) Stage */
+.blocks-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.6rem 0;
+}
+
+.blocks-arena {
+  position: relative;
+  width: 240px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  perspective: 600px;
+  background: radial-gradient(ellipse at 50% 62%, rgba(212, 175, 106, 0.14) 0%, transparent 72%);
+  margin: 0.5rem 0 0.9rem;
+}
+
+.moon-block {
+  width: 78px;
+  height: 112px;
+  transition: transform 620ms var(--ease-calm);
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.72));
+}
+
+.blocks-arena.is-tossing .moon-block:first-child {
+  animation: block-toss-left 680ms var(--ease-calm);
+}
+
+.blocks-arena.is-tossing .moon-block:last-child {
+  animation: block-toss-right 680ms var(--ease-calm);
+}
+
+@keyframes block-toss-left {
+  0% { transform: translateY(0) rotate(0deg) rotateX(0deg); }
+  45% { transform: translateY(-58px) rotate(-140deg) rotateX(360deg) scale(1.08); }
+  100% { transform: translateY(0) rotate(-18deg) rotateX(720deg); }
+}
+
+@keyframes block-toss-right {
+  0% { transform: translateY(0) rotate(0deg) rotateX(0deg); }
+  45% { transform: translateY(-64px) rotate(160deg) rotateX(-360deg) scale(1.08); }
+  100% { transform: translateY(0) rotate(22deg) rotateX(-720deg); }
+}
+
+.blocks-verdict {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  letter-spacing: 0.22em;
+  color: var(--color-gold-bright);
+  min-height: 2rem;
+}
+
+.blocks-verdict.is-sheng {
+  color: #f4d382;
+}
+
+.blocks-verdict.is-xiao {
+  color: #d8c8a8;
+}
+
+.blocks-verdict.is-yin {
+  color: #c8a69e;
+}
+
+/* Rice-Paper Fortune Scroll Reveal */
+.lot-scroll {
+  background: linear-gradient(180deg, #f5ede0 0%, #ede0c8 55%, #e5d4b5 100%);
+  color: var(--color-paper-ink);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem 1.35rem;
+  border: 2px solid #9d7e4a;
+  box-shadow: inset 0 0 0 5px #f4ebdc, inset 0 0 0 6px rgba(157, 126, 74, 0.45), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.lot-scroll-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(90, 76, 61, 0.22);
+}
+
+.lot-scroll-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lot-medallion {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 2px solid #9d7e4a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.lot-num-label {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  letter-spacing: 0.2em;
+  color: var(--color-paper-muted);
+}
+
+.lot-title-text {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-paper-ink);
+}
+
+.lot-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  border: 2px solid var(--color-cinnabar);
+  color: var(--color-cinnabar);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  background: rgba(184, 59, 42, 0.06);
+  transform: rotate(-4deg);
+  flex-shrink: 0;
+}
+
+.lot-poem-box {
+  margin: 1.15rem 0;
+  padding: 1.05rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(157, 126, 74, 0.09);
+  border-top: 1px solid rgba(157, 126, 74, 0.35);
+  border-bottom: 1px solid rgba(157, 126, 74, 0.35);
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  line-height: 2;
+  letter-spacing: 0.22em;
+  color: #1e160f;
+}
+
+.lot-section-heading {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #215946;
+  margin: 1rem 0 0.4rem;
+}
+
+.lot-summary {
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: #2d241b;
+}
+
+.lot-aspects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.lot-aspect-item {
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(90, 76, 61, 0.14);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.lot-aspect-item.is-highlighted {
+  border-color: rgba(46, 125, 99, 0.55);
+  background: rgba(46, 125, 99, 0.1);
+}
+
+.lot-aspect-item strong {
+  color: #215946;
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.lot-blessing-box {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(33, 89, 70, 0.09);
+  border-left: 3px solid #2e7d63;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #1f332b;
+}
+
+.lot-action-note {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: #3f584e;
+}
+
+.lot-scroll-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+/* Floating Chant / Wooden Fish Bar (tucked cleanly so deity stays unobstructed) */
+.chant-bar {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(78px, calc(66px + env(safe-area-inset-bottom)));
+  z-index: var(--z-chrome);
+  width: min(300px, calc(100vw - 32px));
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-strong);
+  border: 1px solid var(--color-border-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-modal);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--dur-base) ease, transform var(--dur-base) var(--ease-calm), visibility var(--dur-base) ease;
+}
+
+.chant-bar.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.chant-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.chant-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: rgba(242, 236, 225, 0.06);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.chant-mode-btn {
+  min-height: 32px;
+  padding: 0 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  color: var(--color-muted-foreground);
+  transition: all var(--dur-fast) ease;
+}
+
+.chant-mode-btn.is-active {
+  background: rgba(212, 175, 106, 0.22);
+  color: var(--color-gold-bright);
+}
+
+.chant-body {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.chant-tap-btn {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(212, 175, 106, 0.16) 0%, rgba(16, 26, 21, 0.9) 74%);
+  color: var(--color-gold-bright);
+  transition: transform 110ms var(--ease-calm), box-shadow 200ms ease;
+}
+
+.chant-tap-btn:hover {
+  box-shadow: 0 0 22px rgba(212, 175, 106, 0.28);
+}
+
+.chant-tap-btn.is-struck {
+  transform: scale(0.9);
+  box-shadow: 0 0 28px rgba(240, 213, 156, 0.55);
+}
+
+.chant-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.chant-ring-bg {
+  fill: none;
+  stroke: rgba(212, 175, 106, 0.16);
+  stroke-width: 3;
+}
+
+.chant-ring-fg {
+  fill: none;
+  stroke: var(--color-gold-bright);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 220ms ease;
+}
+
+.chant-float {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  color: var(--color-gold-bright);
+  pointer-events: none;
+  animation: chant-rise 900ms var(--ease-calm) forwards;
+}
+
+@keyframes chant-rise {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -34px); }
+}
+
+.chant-stats {
+  flex: 1;
+  min-width: 0;
+}
+
+.chant-count-big {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  line-height: 1.1;
+}
+
+.chant-count-big span {
+  font-size: 0.82rem;
+  color: var(--color-muted-foreground);
+  font-weight: 400;
+}
+
+.chant-subline {
+  font-size: 0.76rem;
+  color: var(--color-gold);
+  margin-top: 0.25rem;
+}
+
+.chant-hint {
+  font-size: 0.72rem;
+  color: var(--color-subtle-foreground);
+  margin-top: 0.3rem;
+}
+
+/* Audio Drawer Lists & Sliders */
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  text-align: left;
+  width: 100%;
+  transition: all var(--dur-fast) ease;
+}
+
+.track-item:hover {
+  border-color: var(--color-border);
+  background: rgba(212, 175, 106, 0.08);
+}
+
+.track-item.is-active {
+  border-color: var(--color-gold);
+  background: rgba(46, 125, 99, 0.2);
+}
+
+.track-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  color: var(--color-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-sub {
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+  margin-top: 0.12rem;
+}
+
+.track-delete-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-subtle-foreground);
+  flex-shrink: 0;
+}
+
+.track-delete-btn:hover {
+  color: #f08a7e;
+  background: rgba(184, 59, 42, 0.18);
+}
+
+.mixer-block {
+  margin-top: 1.2rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--color-muted-foreground);
+}
+
+.slider-row label {
+  width: 66px;
+  flex-shrink: 0;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+}
+
+.slider-val {
+  width: 36px;
+  text-align: right;
+  font-size: 0.76rem;
+  color: var(--color-gold);
+}
+
+.upload-box {
+  margin-top: 1.1rem;
+}
+
+.upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border-strong);
+  background: rgba(212, 175, 106, 0.05);
+  color: var(--color-gold-bright);
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.upload-label:hover {
+  background: rgba(212, 175, 106, 0.12);
+  border-color: var(--color-gold-bright);
+}
+
+/* Ledger Drawer */
+.ledger-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+}
+
+.ledger-stat {
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  text-align: center;
+}
+
+.ledger-stat-val {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-gold-bright);
+}
+
+.ledger-stat-label {
+  font-size: 0.72rem;
+  color: var(--color-muted-foreground);
+  margin-top: 0.15rem;
+}
+
+.ledger-tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.ledger-tab {
+  flex: 1;
+  min-height: 38px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-subtle);
+  font-size: 0.82rem;
+  color: var(--color-muted-foreground);
+  transition: all var(--dur-fast) ease;
+}
+
+.ledger-tab.is-active {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 106, 0.16);
+  color: var(--color-gold-bright);
+}
+
+.ledger-item {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  margin-bottom: 0.55rem;
+}
+
+.ledger-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--color-gold-bright);
+  font-family: var(--font-heading);
+}
+
+.ledger-item-time {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--color-subtle-foreground);
+}
+
+.ledger-item-text {
+  font-size: 0.82rem;
+  color: var(--color-muted-foreground);
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+
+.ledger-empty {
+  text-align: center;
+  padding: 2.4rem 1rem;
+  font-size: 0.86rem;
+  color: var(--color-subtle-foreground);
+  line-height: 1.7;
+}
+
+/* Temple Switcher Cards */
+.temple-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: var(--radius-lg);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  text-align: left;
+  margin-bottom: 0.75rem;
+  transition: all var(--dur-fast) ease;
+}
+
+.temple-card.is-open-hall:hover {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 106, 0.1);
+}
+
+.temple-card.is-current {
+  border-color: var(--color-gold);
+  background: rgba(46, 125, 99, 0.2);
+}
+
+.temple-card.is-coming-soon {
+  opacity: 0.58;
+  cursor: default;
+}
+
+.temple-card-thumb {
+  width: 68px;
+  height: 88px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  object-position: center 22%;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.temple-card-placeholder {
+  width: 68px;
+  height: 88px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+  background: rgba(242, 236, 225, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold-dim);
+  flex-shrink: 0;
+}
+
+.temple-card-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-foreground);
+}
+
+.temple-card-hall {
+  font-size: 0.78rem;
+  color: var(--color-gold);
+  margin-top: 0.15rem;
+  letter-spacing: 0.1em;
+}
+
+.temple-card-sub {
+  font-size: 0.78rem;
+  color: var(--color-muted-foreground);
+  margin-top: 0.32rem;
+}
+
+.temple-card-status {
+  display: inline-block;
+  margin-top: 0.42rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--color-border);
+  color: var(--color-gold-bright);
+  background: rgba(46, 125, 99, 0.28);
+}
+
+.temple-card.is-coming-soon .temple-card-status {
+  background: rgba(242, 236, 225, 0.06);
+  color: var(--color-subtle-foreground);
+}
+
+.section-label-sm {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--color-subtle-foreground);
+  margin: 0.9rem 0 0.5rem;
+}
+
+.drawer-now-playing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(46, 125, 99, 0.16);
+  border: 1px solid rgba(212, 175, 106, 0.3);
+  margin-bottom: 1rem;
+}

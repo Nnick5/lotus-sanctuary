@@ -1,0 +1,105 @@
+/* Design Tokens — Lotus Sanctuary (净莲电子佛堂) */
+/* Base hierarchy from ui-ux-pro-max, calibrated for obsidian / antique gold / serene jade */
+:root {
+  /* Core Sanctuary Palette */
+  --color-background: #080c0a;
+  --color-background-deep: #040706;
+  --color-background-elevated: #0f1713;
+  --color-surface: rgba(11, 18, 14, 0.72);
+  --color-surface-strong: rgba(9, 15, 12, 0.88);
+  --color-surface-hover: rgba(22, 34, 27, 0.84);
+  --color-surface-paper: #f3ead8;
+  --color-surface-paper-deep: #e6d7bb;
+
+  /* Ink & Contrast (WCAG AA/AAA calibrated) */
+  --color-foreground: #f2ece1;
+  --color-muted-foreground: #c0b7a6;
+  --color-subtle-foreground: #938a7a;
+  --color-paper-ink: #221b14;
+  --color-paper-muted: #5a4c3d;
+
+  /* Brand & Sacred Accents */
+  --color-gold: #d4af6a;
+  --color-gold-bright: #f0d59c;
+  --color-gold-dim: #9c7e45;
+  --color-primary: #2e7d63;
+  --color-primary-bright: #46a384;
+  --color-primary-soft: rgba(46, 125, 99, 0.22);
+  --color-on-primary: #f6fbf8;
+  --color-cinnabar: #b83b2a;
+  --color-cinnabar-bright: #d44d3a;
+  --color-ember: #ff6e30;
+  --color-flame: #ffd27d;
+
+  /* Borders & Hairlines */
+  --color-border: rgba(212, 175, 106, 0.22);
+  --color-border-strong: rgba(212, 175, 106, 0.45);
+  --color-border-subtle: rgba(242, 236, 225, 0.1);
+  --color-ring: #f0d59c;
+
+  /* Shadows */
+  --shadow-dock: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(240, 213, 156, 0.14);
+  --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(240, 213, 156, 0.18);
+  --shadow-glow-gold: 0 0 28px rgba(212, 175, 106, 0.26);
+  --shadow-glow-jade: 0 0 32px rgba(46, 125, 99, 0.34);
+
+  /* Typography */
+  --font-heading: 'Noto Serif SC', 'Songti SC', 'STSong', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Ma Shan Zheng', 'Noto Serif SC', 'Kaiti SC', serif;
+  --font-latin: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-base: 340ms;
+  --dur-slow: 720ms;
+  --dur-mode: 1200ms;
+
+  /* Z-index Layers */
+  --z-stage: 1;
+  --z-halo: 2;
+  --z-deity: 3;
+  --z-altar: 5;
+  --z-canvas-fx: 7;
+  --z-vignette: 8;
+  --z-mantra: 15;
+  --z-chrome: 25;
+  --z-drawer: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+}
+
+/* Morning Sanctum (晨光净土) surface tint calibration */
+[data-lighting="morning"] {
+  --color-background: #0d1915;
+  --color-surface: rgba(14, 28, 23, 0.68);
+  --color-surface-strong: rgba(11, 24, 19, 0.86);
+  --color-border: rgba(230, 206, 152, 0.3);
+}

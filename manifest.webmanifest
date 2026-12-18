@@ -1,0 +1,22 @@
+{
+  "name": "净莲电子佛堂 · Lotus Sanctuary",
+  "short_name": "净莲佛堂",
+  "description": "电影级沉浸式在线电子佛庙，首座开放绿度母殿，支持上香、供灯、放佛曲、求签掷筊与念咒计数。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080C0A",
+  "theme_color": "#080C0A",
+  "lang": "zh-Hans",
+  "icons": [
+    {
+      "src": "assets/ui/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/ui/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

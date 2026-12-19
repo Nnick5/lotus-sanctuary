@@ -317,7 +317,45 @@ export class AudioEngine {
     }
   }
 
+  _playDharmaDrum(vol = 0.22) {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(92, now);
+    osc.frequency.exponentialRampToValueAtTime(48, now + 0.34);
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(vol, now + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+    osc.connect(g);
+    g.connect(this.musicGain);
+    osc.start(now);
+    osc.stop(now + 0.7);
+  }
+
   _startSynthPreset(preset) {
+    if (preset === 'mahakalaDharma') {
+      // Deep Himalayan dungchen horn-like fifth drone (C2 + G2 + C3) + slow solemn dharma drum
+      this._startDrone([65.41, 98.0, 130.81], 0.19);
+      let beat = 0;
+      const loop = () => {
+        if (!this.isPlaying) return;
+        this._playDharmaDrum(beat % 4 === 0 ? 0.24 : 0.14);
+        if (beat % 4 === 0) {
+          this._strikeBowlInternal(beat % 8 === 0 ? 98.0 : 130.81, 0.14, this.musicGain, 9.6);
+        }
+        beat += 1;
+        this.schedulerTimer = window.setTimeout(loop, beat % 2 === 0 ? 2200 : 1800);
+      };
+      this._strikeBowlInternal(98.0, 0.16, this.musicGain, 10.0);
+      this.schedulerTimer = window.setTimeout(loop, 1100);
+      return;
+    }
+
     if (preset === 'taraLotus') {
       this._startDrone([73.42, 110.0, 146.83], 0.16);
       let step = 0;

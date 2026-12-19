@@ -19,6 +19,7 @@ export class StageEngine {
     this.height = window.innerHeight;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.lighting = 'night';
+    this.atmosphere = 'lotus';
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.running = false;
     this.rafId = 0;
@@ -130,8 +131,15 @@ export class StageEngine {
 
   setLighting(mode) {
     this.lighting = mode;
-    if (mode === 'morning' && this.petals.length < 10 && !this.reducedMotion) {
+    if (mode === 'morning' && this.atmosphere === 'lotus' && this.petals.length < 10 && !this.reducedMotion) {
       for (let i = 0; i < 8; i += 1) this._spawnPetal(false);
+    }
+  }
+
+  setAtmosphere(mode) {
+    this.atmosphere = mode === 'embers' ? 'embers' : 'lotus';
+    if (this.atmosphere === 'embers') {
+      this.petals = [];
     }
   }
 
@@ -148,7 +156,7 @@ export class StageEngine {
       speed: 145 + strength * 55,
       gold: true
     });
-    if (strength >= 1.2 && !this.reducedMotion) {
+    if (strength >= 1.2 && !this.reducedMotion && this.atmosphere === 'lotus') {
       for (let i = 0; i < 9; i += 1) this._spawnPetal(true);
     }
   }
@@ -194,20 +202,21 @@ export class StageEngine {
       this.stageEl.style.setProperty('--py', `${this.curPy.toFixed(2)}px`);
     }
 
-    // Update dust motes
+    // Update dust motes / rising golden-crimson embers
+    const emberBoost = this.atmosphere === 'embers' ? 1.45 : 1;
     for (let i = 0; i < this.motes.length; i += 1) {
       const m = this.motes[i];
       if (!this.reducedMotion) {
-        m.y += m.vy * dt;
-        m.x += (m.vx + Math.sin(this.elapsed * 0.65 + m.phase) * 5.5) * dt;
+        m.y += m.vy * emberBoost * dt;
+        m.x += (m.vx + Math.sin(this.elapsed * 0.72 + m.phase) * 6.0) * dt;
         if (m.y < -20 || m.x < -30 || m.x > this.width + 30) {
           this.motes[i] = this._makeMote();
         }
       }
     }
 
-    // Spawn occasional lotus petals
-    if (!this.reducedMotion) {
+    // Spawn occasional lotus petals (only in lotus atmosphere)
+    if (!this.reducedMotion && this.atmosphere === 'lotus') {
       const targetPetals = this.lighting === 'morning' ? 12 : 3;
       if (this.petals.length < targetPetals && Math.random() < dt * (this.lighting === 'morning' ? 1.1 : 0.22)) {
         this._spawnPetal(true);
@@ -311,16 +320,22 @@ export class StageEngine {
       ctx.restore();
     }
 
-    // 4. Warm golden dust motes & sparks
+    // 4. Warm golden dust motes & ember sparks
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < this.motes.length; i += 1) {
       const m = this.motes[i];
       const twinkle = 0.55 + 0.45 * Math.sin(this.elapsed * m.twinkleSpeed + m.phase);
-      const a = m.alpha * twinkle * (this.lighting === 'morning' ? 0.95 : 0.82);
-      ctx.fillStyle = m.warm
-        ? `rgba(246, 218, 152, ${a.toFixed(3)})`
-        : `rgba(182, 232, 210, ${(a * 0.8).toFixed(3)})`;
+      const a = m.alpha * twinkle * (this.lighting === 'morning' ? 0.95 : 0.86);
+      if (this.atmosphere === 'embers') {
+        ctx.fillStyle = m.warm
+          ? `rgba(255, 196, 108, ${a.toFixed(3)})`
+          : `rgba(255, 118, 52, ${(a * 0.92).toFixed(3)})`;
+      } else {
+        ctx.fillStyle = m.warm
+          ? `rgba(246, 218, 152, ${a.toFixed(3)})`
+          : `rgba(182, 232, 210, ${(a * 0.8).toFixed(3)})`;
+      }
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
       ctx.fill();
@@ -334,7 +349,9 @@ export class StageEngine {
       const a = rp.alpha * Math.pow(1 - t, 1.5);
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = `rgba(240, 213, 156, ${a.toFixed(3)})`;
+      ctx.strokeStyle = this.atmosphere === 'embers'
+        ? `rgba(255, 188, 96, ${a.toFixed(3)})`
+        : `rgba(240, 213, 156, ${a.toFixed(3)})`;
       ctx.lineWidth = Math.max(1, 2.5 * (1 - t));
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
@@ -345,8 +362,10 @@ export class StageEngine {
 
   _drawGodRays(ctx) {
     const pulse = 0.82 + 0.18 * Math.sin(this.elapsed * 0.42);
-    const baseAlpha = (this.lighting === 'morning' ? 0.085 : 0.055) * pulse;
-    const color = this.lighting === 'morning' ? '255, 248, 224' : '244, 206, 132';
+    const baseAlpha = (this.lighting === 'morning' ? 0.088 : 0.058) * pulse;
+    const color = this.atmosphere === 'embers'
+      ? (this.lighting === 'morning' ? '255, 224, 160' : '255, 178, 92')
+      : (this.lighting === 'morning' ? '255, 248, 224' : '244, 206, 132');
 
     ctx.save();
     ctx.globalCompositeOperation = 'screen';

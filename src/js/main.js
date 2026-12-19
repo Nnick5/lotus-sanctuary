@@ -58,8 +58,10 @@ class LotusSanctuaryApp {
       () => this.incense.getEmitters()
     );
 
-    const startId = this.state.templeId || this.templesConfig.defaultTempleId;
-    await this.selectTemple(startId);
+    const params = new URLSearchParams(window.location.search);
+    const urlTemple = params.get('temple');
+    const startId = urlTemple || this.state.templeId || this.templesConfig.defaultTempleId;
+    await this.selectTemple(startId, false);
 
     this.applyLighting(this.state.lighting || 'night', false);
     this._bindChrome();
@@ -73,37 +75,83 @@ class LotusSanctuaryApp {
     });
   }
 
-  async selectTemple(templeId) {
+  async selectTemple(templeId, notify = false) {
     const temple = this.templesConfig.temples.find((t) => t.id === templeId && t.status === 'open')
       || this.templesConfig.temples.find((t) => t.status === 'open');
     if (!temple) return;
 
+    const prevTemple = this.currentTemple;
     this.currentTemple = temple;
     this.state.templeId = temple.id;
+    document.documentElement.setAttribute('data-temple', temple.id);
     if (temple.accent) {
       document.documentElement.style.setProperty('--color-primary', temple.accent);
     }
+    if (temple.anchors?.haloDesktop) {
+      document.documentElement.style.setProperty('--halo-y-desktop', `${temple.anchors.haloDesktop.y}%`);
+    }
+    if (temple.anchors?.haloMobile) {
+      document.documentElement.style.setProperty('--halo-y-mobile', `${temple.anchors.haloMobile.y}%`);
+    }
 
+    document.title = `净莲电子佛堂 · ${temple.name} | Lotus Sanctuary`;
+    document.getElementById('sanctuary-stage').setAttribute('aria-label', `${temple.name}圣像舞台`);
     document.getElementById('hall-name').textContent = temple.name;
     document.getElementById('hall-sub').textContent = `${temple.hallTitle} · 净莲佛堂`;
     document.getElementById('mantra-zh').textContent = temple.mantra.zh;
     document.getElementById('mantra-sanskrit').textContent = temple.mantra.sanskrit;
 
     document.getElementById('src-night-mobile').srcset = temple.images.night.mobile;
-    document.getElementById('img-night').src = temple.images.night.desktop;
+    const imgNight = document.getElementById('img-night');
+    imgNight.src = temple.images.night.desktop;
+    imgNight.alt = `${temple.name}${temple.lightingLabels?.night || '暗调'}圣像`;
+
     document.getElementById('src-morning-mobile').srcset = temple.images.morning.mobile;
-    document.getElementById('img-morning').src = temple.images.morning.desktop;
+    const imgMorning = document.getElementById('img-morning');
+    imgMorning.src = temple.images.morning.desktop;
+    imgMorning.alt = `${temple.name}${temple.lightingLabels?.morning || '晨光'}圣像`;
+
     document.getElementById('img-censer').src = temple.images.censer;
     document.getElementById('img-halo').src = temple.images.mandala;
 
     const lotsRes = await fetch(temple.lotsFile);
     this.lotsData = await lotsRes.json();
+    document.getElementById('lots-modal-title').textContent = this.lotsData.title || `${temple.name}灵感签`;
 
-    this.incense.syncBurnState(false);
+    this.stage?.setAtmosphere(temple.atmosphere || 'lotus');
+    this.incense.syncBurnState(false, true);
     this.lamps.renderAltar();
+    this.applyLighting(this.state.lighting || 'night', false);
+
+    // Gently align default track when switching between temples (unless user plays a custom track)
+    if (prevTemple && prevTemple.id !== temple.id && temple.defaultTrackId) {
+      const targetTrack = this.builtinTracks.find((tr) => tr.id === temple.defaultTrackId);
+      if (targetTrack && this.audio.currentTrack?.type !== 'custom') {
+        this.state.selectedTrackId = targetTrack.id;
+        if (this.audio.isPlaying) {
+          this.audio.playTrack(targetTrack);
+        }
+      }
+    }
+
+    // Update shareable URL query parameter cleanly
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('temple', temple.id);
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignore if running in opaque origin
+    }
+
     this.panels.renderAudioDrawer();
     this.panels.renderTemplesDrawer();
     this.persist();
+
+    if (notify) {
+      this.audio.playSingingBowl(temple.id === 'mahakala' ? 146.83 : 220);
+      this.pulseHalo(1.1);
+      this.showToast(`已步入「${temple.name} · ${temple.hallTitle}」`, 2600);
+    }
   }
 
   _bindChrome() {
@@ -183,16 +231,19 @@ class LotusSanctuaryApp {
     document.documentElement.setAttribute('data-lighting', clean);
     this.stage?.setLighting(clean);
 
+    const nightLabel = this.currentTemple?.lightingLabels?.night || '古刹禅影';
+    const morningLabel = this.currentTemple?.lightingLabels?.morning || '晨光净土';
+
     if (clean === 'morning') {
       this.lightingIcon.innerHTML = ICONS.moon;
-      this.lightingLabel.textContent = '古刹禅影';
+      this.lightingLabel.textContent = nightLabel;
     } else {
       this.lightingIcon.innerHTML = ICONS.sun;
-      this.lightingLabel.textContent = '晨光净土';
+      this.lightingLabel.textContent = morningLabel;
     }
     this.persist();
     if (notify) {
-      this.showToast(clean === 'morning' ? '已切换至「晨光净土」' : '已切换至「古刹禅影」', 2200);
+      this.showToast(clean === 'morning' ? `已切换至「${morningLabel}」` : `已切换至「${nightLabel}」`, 2200);
     }
   }
 

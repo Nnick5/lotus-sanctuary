@@ -76,7 +76,7 @@
 .stage-halo {
   position: absolute;
   left: 50%;
-  top: 25%;
+  top: var(--halo-y-desktop, 25%);
   width: clamp(320px, 34vw, 560px);
   aspect-ratio: 1;
   transform: translate3d(calc(-50% + var(--px) * -0.85), calc(-50% + var(--py) * -0.6), 0);
@@ -87,6 +87,10 @@
   transition: opacity 900ms var(--ease-gentle), filter 900ms var(--ease-gentle);
   -webkit-mask-image: radial-gradient(circle, transparent 34%, rgba(0, 0, 0, 0.85) 54%, black 76%, transparent 98%);
   mask-image: radial-gradient(circle, transparent 34%, rgba(0, 0, 0, 0.85) 54%, black 76%, transparent 98%);
+}
+
+[data-temple="mahakala"] .stage-halo {
+  filter: sepia(0.28) saturate(1.35) hue-rotate(-14deg);
 }
 
 [data-lighting="morning"] .stage-halo {

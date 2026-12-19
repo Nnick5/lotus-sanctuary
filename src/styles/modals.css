@@ -37,6 +37,10 @@
   overflow: hidden;
 }
 
+[data-temple="mahakala"] .modal-card {
+  background: linear-gradient(165deg, rgba(28, 17, 14, 0.97) 0%, rgba(12, 8, 7, 0.98) 100%);
+}
+
 .modal-backdrop.is-open .modal-card {
   transform: translateY(0) scale(1);
 }
@@ -645,6 +649,11 @@
   margin: 1rem 0 0.4rem;
 }
 
+[data-temple="mahakala"] .lot-section-heading,
+[data-temple="mahakala"] .lot-aspect-item strong {
+  color: #84281b;
+}
+
 .lot-summary {
   font-size: 0.92rem;
   line-height: 1.72;
@@ -672,6 +681,11 @@
   background: rgba(46, 125, 99, 0.1);
 }
 
+[data-temple="mahakala"] .lot-aspect-item.is-highlighted {
+  border-color: rgba(158, 52, 36, 0.55);
+  background: rgba(158, 52, 36, 0.09);
+}
+
 .lot-aspect-item strong {
   color: #215946;
   font-weight: 600;
@@ -687,6 +701,16 @@
   font-size: 0.86rem;
   line-height: 1.65;
   color: #1f332b;
+}
+
+[data-temple="mahakala"] .lot-blessing-box {
+  background: rgba(158, 52, 36, 0.08);
+  border-left-color: #9e3424;
+  color: #361d17;
+}
+
+[data-temple="mahakala"] .lot-action-note {
+  color: #633b30;
 }
 
 .lot-action-note {
@@ -1173,6 +1197,17 @@
   letter-spacing: 0.14em;
   color: var(--color-subtle-foreground);
   margin: 0.9rem 0 0.5rem;
+}
+
+[data-temple="mahakala"] .drawer-panel {
+  background: linear-gradient(175deg, rgba(26, 15, 12, 0.97) 0%, rgba(11, 7, 6, 0.98) 100%);
+}
+
+[data-temple="mahakala"] .track-item.is-active,
+[data-temple="mahakala"] .temple-card.is-current,
+[data-temple="mahakala"] .temple-card-status,
+[data-temple="mahakala"] .drawer-now-playing {
+  background: rgba(158, 52, 36, 0.22);
 }
 
 .drawer-now-playing {

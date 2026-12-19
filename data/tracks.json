@@ -10,6 +10,15 @@
       "showMantra": true
     },
     {
+      "id": "mahakala-dharma",
+      "title": "大黑天护法 · 沉雷法鼓",
+      "subtitle": "内置禅乐 · 低频法号共鸣与古殿法鼓",
+      "type": "synth",
+      "preset": "mahakalaDharma",
+      "durationLabel": "循环播放",
+      "showMantra": true
+    },
+    {
       "id": "mountain-bell",
       "title": "空山梵钟 · 暮鼓晨钟",
       "subtitle": "内置禅乐 · 悠远铜钟与古殿清风",

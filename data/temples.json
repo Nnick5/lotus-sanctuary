@@ -9,7 +9,12 @@
       "name": "绿度母殿",
       "hallTitle": "翠莲古刹",
       "subtitle": "圣救度佛母 · 慈悲护佑",
-      "eraNote": "首座开放 · 息灾增福 · 善愿速成",
+      "eraNote": "第一座开放 · 息灾增福 · 善愿速成",
+      "atmosphere": "lotus",
+      "lightingLabels": {
+        "night": "古刹禅影",
+        "morning": "晨光净土"
+      },
       "mantra": {
         "zh": "嗡 达咧 都达咧 都咧 娑哈",
         "sanskrit": "Oṃ Tāre Tuttāre Ture Svāhā",
@@ -65,8 +70,80 @@
         }
       ],
       "anchors": {
-        "haloDesktop": { "x": 50, "y": 24 },
+        "haloDesktop": { "x": 50, "y": 25 },
         "haloMobile": { "x": 50, "y": 37 },
+        "lampCount": 7
+      }
+    },
+    {
+      "id": "mahakala",
+      "status": "open",
+      "name": "黑财神殿",
+      "hallTitle": "炽焰宝殿",
+      "subtitle": "六臂大黑天 · 玛哈嘎拉护法财尊",
+      "eraNote": "第二座开放 · 除障护法 · 增财聚福",
+      "atmosphere": "embers",
+      "lightingLabels": {
+        "night": "炽焰禅影",
+        "morning": "金光破晓"
+      },
+      "mantra": {
+        "zh": "嗡 班杂 玛哈嘎拉 吽 呸",
+        "sanskrit": "Oṃ Vajra Mahākāla Hūṃ Phaṭ",
+        "meaning": "礼敬六臂大黑天护法财尊，愿威光破除一切违缘障难，护佑正财丰盈、事业稳固、阖家安泰。"
+      },
+      "accent": "#9E3424",
+      "accentBright": "#C94B38",
+      "images": {
+        "thumb": "assets/temples/mahakala/thumb.jpg",
+        "night": {
+          "desktop": "assets/temples/mahakala/sanctuary-desktop-night.jpg",
+          "mobile": "assets/temples/mahakala/sanctuary-mobile-night.jpg"
+        },
+        "morning": {
+          "desktop": "assets/temples/mahakala/sanctuary-desktop-morning.jpg",
+          "mobile": "assets/temples/mahakala/sanctuary-mobile-morning.jpg"
+        },
+        "censer": "assets/temples/green-tara/censer-bronze.png",
+        "mandala": "assets/ui/mandala-halo.jpg"
+      },
+      "lotsFile": "data/lots-mahakala.json",
+      "defaultTrackId": "mahakala-dharma",
+      "incenseTypes": [
+        {
+          "id": "wealth-agarwood",
+          "name": "聚财沉香",
+          "count": 3,
+          "durationMin": 20,
+          "stickColor": "#5c3b28",
+          "smokeTint": "244, 222, 184",
+          "tag": "正财 · 丰盈",
+          "blessing": "三炷聚财沉香上达宝殿，愿正财源广、福禄绵长。"
+        },
+        {
+          "id": "cypress-shield",
+          "name": "柏木除障香",
+          "count": 3,
+          "durationMin": 25,
+          "stickColor": "#7a462b",
+          "smokeTint": "240, 210, 178",
+          "tag": "除障 · 护法",
+          "blessing": "柏香清烈破诸违缘，愿大黑天威光护持事业稳固。"
+        },
+        {
+          "id": "gold-vajra",
+          "name": "金刚愿力香",
+          "count": 1,
+          "durationMin": 15,
+          "stickColor": "#966f35",
+          "smokeTint": "248, 232, 192",
+          "tag": "专念 · 决断",
+          "blessing": "一炷金刚心香，愿善愿无碍，诸事顺成。"
+        }
+      ],
+      "anchors": {
+        "haloDesktop": { "x": 50, "y": 24 },
+        "haloMobile": { "x": 50, "y": 38 },
         "lampCount": 7
       }
     },
@@ -85,14 +162,6 @@
       "hallTitle": "净琉璃阁",
       "subtitle": "消灾延寿药师佛",
       "eraNote": "规划筹建中 · 身心康泰"
-    },
-    {
-      "id": "manjushri",
-      "status": "coming_soon",
-      "name": "文殊智慧殿",
-      "hallTitle": "清凉慧堂",
-      "subtitle": "大智文殊师利菩萨",
-      "eraNote": "规划筹建中 · 开智明心"
     }
   ]
 }

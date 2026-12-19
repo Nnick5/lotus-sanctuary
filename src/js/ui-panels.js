@@ -186,7 +186,7 @@ export class UIPanels {
     this.ledgerListEl.innerHTML = lots.map((it, idx) => `
       <button type="button" class="ledger-item" style="width:100%;text-align:left" data-open-history-lot="${idx}">
         <div class="ledger-item-head">
-          <span>${this._escape(it.label)} · ${this._escape(it.title)}（${this._escape(it.rank)}）</span>
+          <span>${this._escape(it.templeName || '')} · ${this._escape(it.label)} · ${this._escape(it.title)}（${this._escape(it.rank)}）</span>
           <time class="ledger-item-time">${formatTimestamp(it.at)}</time>
         </div>
         <p class="ledger-item-text">${this._escape(it.topicLabel || '综合运势')}${it.question ? ` — ${this._escape(it.question)}` : ''}</p>
@@ -196,7 +196,7 @@ export class UIPanels {
     this.ledgerListEl.querySelectorAll('[data-open-history-lot]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = lots[Number(btn.dataset.openHistoryLot)];
-        if (item) this.app.lots.openHistoryLot(item.lotId, item.question, item.topic);
+        if (item) this.app.lots.openHistoryLot(item.lotId, item.question, item.topic, item.templeId || null);
       });
     });
   }
@@ -227,7 +227,7 @@ export class UIPanels {
 
     this.templeListEl.querySelectorAll('[data-switch-temple]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.app.selectTemple(btn.dataset.switchTemple);
+        this.app.selectTemple(btn.dataset.switchTemple, true);
         this.app.closeAllDrawers();
       });
     });

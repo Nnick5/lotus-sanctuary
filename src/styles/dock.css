@@ -41,7 +41,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(46, 125, 99, 0.36) 0%, rgba(11, 20, 16, 0.9) 100%);
+  background: radial-gradient(circle, var(--color-primary-soft) 0%, rgba(11, 14, 13, 0.92) 100%);
   border: 1px solid rgba(212, 175, 106, 0.45);
   display: inline-flex;
   align-items: center;
@@ -220,7 +220,7 @@ body.has-toast .mantra-ribbon {
 }
 
 .dock-btn.is-active {
-  background: rgba(46, 125, 99, 0.28);
+  background: var(--color-primary-soft);
   border: 1px solid rgba(212, 175, 106, 0.38);
   color: var(--color-gold-bright);
 }

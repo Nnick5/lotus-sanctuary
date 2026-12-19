@@ -27,7 +27,7 @@
   }
 
   .stage-halo {
-    top: 37%;
+    top: var(--halo-y-mobile, 37%);
     width: min(74vw, 340px);
   }
 

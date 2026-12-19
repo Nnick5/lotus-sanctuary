@@ -102,7 +102,10 @@ export class LotsRitual {
     this.app.openModal('modal-lots');
   }
 
-  openHistoryLot(lotId, question = '', topic = 'general') {
+  async openHistoryLot(lotId, question = '', topic = 'general', templeId = null) {
+    if (templeId && templeId !== this.app.currentTemple?.id) {
+      await this.app.selectTemple(templeId, false);
+    }
     const data = this.app.lotsData;
     const lot = data?.lots?.find((l) => l.id === lotId);
     if (!lot) return;
@@ -305,6 +308,7 @@ export class LotsRitual {
 
     this.app.state.totals.lotsDrawn += 1;
     this.app.state.ledger.lots.unshift({
+      templeId: this.app.currentTemple.id,
       lotId: lot.id,
       label: lot.label,
       rank: lot.rank,
@@ -339,6 +343,7 @@ export class LotsRitual {
     const qLine = question
       ? `<p style="font-size:0.8rem;color:var(--color-paper-muted);margin-top:0.55rem">所问：${this._escape(question)}</p>`
       : '';
+    const blessingMsg = lot.deityMessage || lot.taraMessage || '';
 
     this.scrollContainer.innerHTML = `
       <article class="lot-scroll">
@@ -359,7 +364,7 @@ export class LotsRitual {
         <h3 class="lot-section-heading">六事指引</h3>
         <div class="lot-aspects">${aspectsHtml}</div>
         <div class="lot-blessing-box">
-          <div>「${lot.taraMessage}」</div>
+          <div>「${blessingMsg}」</div>
           <div class="lot-action-note">今日小善：${lot.dailyAction}</div>
         </div>
       </article>
@@ -373,6 +378,14 @@ export class LotsRitual {
   async exportCurrentLotPng() {
     const lot = this.revealedLot;
     if (!lot) return;
+
+    const isMahakala = this.app.currentTemple.id === 'mahakala';
+    const accentDark = isMahakala ? '#84281b' : '#215946';
+    const accentBar = isMahakala ? '#9e3424' : '#2e7d63';
+    const accentTint = isMahakala ? 'rgba(158, 52, 36, 0.09)' : 'rgba(33, 89, 70, 0.1)';
+    const accentInk = isMahakala ? '#361d17' : '#1f332b';
+    const accentNote = isMahakala ? '#633b30' : '#3f584e';
+    const blessingMsg = lot.deityMessage || lot.taraMessage || '';
 
     const W = 900;
     const H = 1480;
@@ -403,7 +416,7 @@ export class LotsRitual {
     ctx.textAlign = 'center';
     ctx.fillText(`净莲电子佛堂 · ${this.app.currentTemple.name}`, W / 2, 108);
 
-    // Circular Green Tara portrait medallion
+    // Circular deity portrait medallion
     try {
       const img = await new Promise((resolve, reject) => {
         const i = new Image();
@@ -474,7 +487,6 @@ export class LotsRitual {
       ctx.fillText(line.replace(/，|。/g, ''), W / 2, 580 + idx * 56);
     });
 
-    // Helper for wrapping CJK text
     const wrapLines = (text, maxW, font) => {
       ctx.font = font;
       const lines = [];
@@ -493,7 +505,7 @@ export class LotsRitual {
 
     ctx.textAlign = 'left';
     let y = 852;
-    ctx.fillStyle = '#215946';
+    ctx.fillStyle = accentDark;
     ctx.font = '700 24px "Noto Serif SC", Songti SC, serif';
     ctx.fillText('圣 意 诗 解', 108, y);
     y += 42;
@@ -505,22 +517,22 @@ export class LotsRitual {
       y += 42;
     });
 
-    // Tara blessing box
+    // Deity blessing box
     y += 28;
-    const msgLines = wrapLines(`「${lot.taraMessage}」`, W - 264, '500 25px "Noto Serif SC", Songti SC, serif');
+    const msgLines = wrapLines(`「${blessingMsg}」`, W - 264, '500 25px "Noto Serif SC", Songti SC, serif');
     const actLines = wrapLines(`今日小善：${lot.dailyAction}`, W - 264, '400 22px "Noto Sans SC", PingFang SC, sans-serif');
     const boxH = 56 + msgLines.length * 40 + actLines.length * 36;
-    ctx.fillStyle = 'rgba(33, 89, 70, 0.1)';
+    ctx.fillStyle = accentTint;
     ctx.fillRect(108, y, W - 216, boxH);
-    ctx.fillStyle = '#2e7d63';
+    ctx.fillStyle = accentBar;
     ctx.fillRect(108, y, 6, boxH);
 
     let by = y + 48;
-    ctx.fillStyle = '#1f332b';
+    ctx.fillStyle = accentInk;
     ctx.font = '500 25px "Noto Serif SC", Songti SC, serif';
     msgLines.forEach((ln) => { ctx.fillText(ln, 134, by); by += 40; });
     by += 8;
-    ctx.fillStyle = '#3f584e';
+    ctx.fillStyle = accentNote;
     ctx.font = '400 22px "Noto Sans SC", PingFang SC, sans-serif';
     actLines.forEach((ln) => { ctx.fillText(ln, 134, by); by += 36; });
 
@@ -532,8 +544,9 @@ export class LotsRitual {
     ctx.font = 'italic 20px "Cormorant Garamond", Georgia, serif';
     ctx.fillText(this.app.currentTemple.mantra.sanskrit, W / 2, H - 74);
 
+    const slipTitle = this.app.lotsData?.title || this.app.currentTemple.name;
     const link = document.createElement('a');
-    link.download = `绿度母灵感签-${lot.label}-${lot.title}.png`;
+    link.download = `${slipTitle}-${lot.label}-${lot.title}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
     this.app.showToast('已保存高清签卡 PNG', 2600);

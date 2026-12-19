@@ -78,7 +78,7 @@ if (temples) {
             lotIds.add(l.id);
             if (!l.label || !l.rank || !l.title) fail(`${t.lotsFile}: lot ${l.id} missing metadata`);
             if (!Array.isArray(l.poem) || l.poem.length !== 4) fail(`${t.lotsFile}: lot ${l.id} poem must have 4 lines`);
-            if (!l.summary || !l.taraMessage || !l.dailyAction) fail(`${t.lotsFile}: lot ${l.id} missing interpretation fields`);
+            if (!l.summary || !(l.deityMessage || l.taraMessage) || !l.dailyAction) fail(`${t.lotsFile}: lot ${l.id} missing interpretation fields`);
             for (const a of reqAspects) {
               if (!l.aspects?.[a]) fail(`${t.lotsFile}: lot ${l.id} missing aspect ${a}`);
             }

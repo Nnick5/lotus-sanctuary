@@ -102,7 +102,7 @@ export class IncenseRitual {
     this.app.showToast(type.blessing, 4200);
   }
 
-  syncBurnState(animateInsert) {
+  syncBurnState(animateInsert, forceRender = false) {
     const temple = this.app.currentTemple;
     if (!temple) return;
     const entry = this.app.state.activeIncense[temple.id];
@@ -126,7 +126,7 @@ export class IncenseRitual {
     const maxH = window.innerWidth <= 768 ? 64 : 78;
 
     const existing = this.bedEl.querySelectorAll('.incense-stick');
-    if (animateInsert || existing.length !== layouts.length) {
+    if (animateInsert || forceRender || existing.length !== layouts.length) {
       this.bedEl.innerHTML = layouts.map((l, idx) => {
         const h = (maxH * l.heightMul * progress.heightRatio).toFixed(1);
         const delay = animateInsert ? `animation-delay:${idx * 90}ms;` : '';

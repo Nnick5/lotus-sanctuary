@@ -4,7 +4,9 @@ import {
   MIN_STICK_RATIO,
   advanceChantCount,
   calculateIncenseProgress,
+  calculateOfferingRemaining,
   evaluateMoonBlocks,
+  formatOfferingDuration,
   formatRemainingMs,
   getLampPositions,
   getStickLayouts,
@@ -84,4 +86,21 @@ test('pickRandomLot returns valid lot and avoids immediate repeat when excluded'
   assert.equal(pickRandomLot(lots, () => 0.0).id, 1);
   assert.equal(pickRandomLot(lots, () => 0.0, 1).id, 2);
   assert.equal(pickRandomLot([], () => 0.5), null);
+});
+
+test('calculateOfferingRemaining and formatOfferingDuration handle flowers and sutras', () => {
+  const now = 10_000_000;
+  const dayMs = 24 * 60 * 60 * 1000;
+  const active = calculateOfferingRemaining({ offeredAt: now, durationMs: dayMs }, now + dayMs / 4);
+  assert.equal(active.active, true);
+  assert.equal(active.ratio, 0.75);
+
+  const expired = calculateOfferingRemaining({ offeredAt: now, durationMs: dayMs }, now + dayMs + 5);
+  assert.equal(expired.active, false);
+  assert.equal(expired.remainingMs, 0);
+
+  assert.equal(formatOfferingDuration(0), '已圆满');
+  assert.equal(formatOfferingDuration(45 * 60 * 1000), '45分钟');
+  assert.equal(formatOfferingDuration(3 * 60 * 60 * 1000 + 20 * 60 * 1000), '3时20分');
+  assert.equal(formatOfferingDuration(2 * dayMs + 5 * 60 * 60 * 1000), '2天5时');
 });

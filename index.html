@@ -42,10 +42,12 @@
       <img id="img-halo" src="assets/ui/mandala-halo.jpg" alt="">
     </div>
 
-    <!-- Foreground Interactive Altar (Bronze Censer + Incense + 7 Butter Lamps) -->
+    <!-- Foreground Interactive Altar (Bronze Censer + Incense + 7 Butter Lamps + Flowers + Sutras) -->
     <section class="altar-foreground" aria-label="佛前供桌">
       <div class="altar-shelf-glow" aria-hidden="true"></div>
       <div class="altar-arrangement">
+        <button id="altar-flower-slot" type="button" class="altar-offering altar-offering--flower" aria-label="佛前供花位"></button>
+
         <div id="lamps-row" class="lamps-row" aria-label="七盏酥油灯"></div>
 
         <button id="censer-trigger" type="button" class="censer-wrap" aria-label="点击香炉诚心上香">
@@ -53,6 +55,8 @@
           <div id="incense-bed" class="incense-bed" aria-hidden="true"></div>
           <img id="img-censer" class="censer-img" src="assets/temples/green-tara/censer-bronze.png" alt="古铜莲花三足香炉">
         </button>
+
+        <button id="altar-book-slot" type="button" class="altar-offering altar-offering--book" aria-label="佛前供书位"></button>
       </div>
     </section>
 
@@ -81,7 +85,7 @@
     </button>
 
     <div class="top-actions">
-      <button id="btn-toggle-lighting" type="button" class="top-pill-btn" aria-label="切换古刹禅影与晨光净土光影">
+      <button id="btn-toggle-lighting" type="button" class="top-pill-btn" aria-label="切换暗调与晨光光影">
         <span id="lighting-icon" data-icon="sun"></span>
         <span id="lighting-label" class="pill-label">晨光净土</span>
       </button>
@@ -127,7 +131,7 @@
     </div>
   </aside>
 
-  <!-- Bottom Floating Ritual Dock -->
+  <!-- Bottom Floating Ritual Dock (3-1-3 symmetrical order) -->
   <nav class="ritual-dock-wrap" aria-label="礼佛仪轨栏">
     <div class="ritual-dock">
       <button id="dock-incense" type="button" class="dock-btn" aria-haspopup="dialog" aria-controls="modal-incense">
@@ -140,9 +144,19 @@
         <span>供灯</span>
         <span id="dock-lamps-badge" class="dock-badge" aria-hidden="true">0</span>
       </button>
+      <button id="dock-flower" type="button" class="dock-btn" aria-haspopup="dialog" aria-controls="modal-flower">
+        <span data-icon="flower"></span>
+        <span>供花</span>
+        <span class="dock-dot dock-dot--gold" aria-hidden="true"></span>
+      </button>
       <button id="dock-lots" type="button" class="dock-btn dock-btn--featured" aria-haspopup="dialog" aria-controls="modal-lots">
         <span data-icon="lots"></span>
         <span>求签</span>
+      </button>
+      <button id="dock-book" type="button" class="dock-btn" aria-haspopup="dialog" aria-controls="modal-book">
+        <span data-icon="sutra"></span>
+        <span>供书</span>
+        <span class="dock-dot dock-dot--gold" aria-hidden="true"></span>
       </button>
       <button id="dock-chant" type="button" class="dock-btn" aria-expanded="false" aria-controls="chant-bar">
         <span data-icon="chant"></span>
@@ -207,6 +221,74 @@
       <div class="modal-footer">
         <button id="btn-light-all-lamps" type="button" class="btn-secondary">七灯齐明</button>
         <button id="btn-confirm-lamp" type="button" class="btn-primary">点亮此灯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: 佛前供花 ========== -->
+  <div id="modal-flower" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="flower-modal-title" aria-hidden="true">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="flower-modal-title" class="modal-title">佛前供花</h2>
+          <p class="modal-subtitle">以清净时花庄严佛前，所供花瓶将安置于供桌左侧并保鲜 24 小时</p>
+        </div>
+        <button type="button" class="btn-icon-round" data-close-modal aria-label="关闭供花窗口" data-icon="close"></button>
+      </div>
+      <div class="modal-body scroll-area">
+        <p id="flower-active-note" class="offering-status-note" style="display:none"></p>
+        <div id="flower-options" class="offering-grid" role="radiogroup" aria-label="选择供花"></div>
+        <label class="field-label" for="flower-wish">献花祈愿（选填）</label>
+        <input id="flower-wish" type="text" class="field-input" maxlength="60" placeholder="例如：愿身心清净，诸事顺意，善缘常伴">
+        <p class="field-hint">献花后殿内将飘落花瓣祈福，点击供桌左侧花瓶可随时查看花愿或更换花品。</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal>稍后再献</button>
+        <button id="btn-confirm-flower" type="button" class="btn-primary">敬献佛前</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: 法宝供书 ========== -->
+  <div id="modal-book" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="book-modal-title" aria-hidden="true">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="book-modal-title" class="modal-title">法宝供书</h2>
+          <p class="modal-subtitle">诸供养中法供养最，敬奉佛经于供桌右侧，可随时点击展卷诵读</p>
+        </div>
+        <button type="button" class="btn-icon-round" data-close-modal aria-label="关闭供书窗口" data-icon="close"></button>
+      </div>
+      <div class="modal-body scroll-area">
+        <p id="book-active-note" class="offering-status-note" style="display:none"></p>
+        <div id="book-options" class="sutra-list" role="radiogroup" aria-label="选择供奉佛经"></div>
+        <div id="book-excerpt-preview" class="sutra-preview-box"></div>
+        <label class="field-label" for="book-wish">法供回向（选填）</label>
+        <input id="book-wish" type="text" class="field-input" maxlength="80" placeholder="例如：愿以此法供功德，回向亲友智慧明朗、平安喜乐">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal>稍后再供</button>
+        <button id="btn-confirm-book" type="button" class="btn-primary">安奉供桌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: 展卷诵经 ========== -->
+  <div id="modal-book-read" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="book-read-modal-title" aria-hidden="true">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="book-read-modal-title" class="modal-title">展卷诵经</h2>
+          <p class="modal-subtitle">静心诵读供桌所奉法宝节选，随喜回向</p>
+        </div>
+        <button type="button" class="btn-icon-round" data-close-modal aria-label="关闭诵经窗口" data-icon="close"></button>
+      </div>
+      <div class="modal-body scroll-area">
+        <div id="book-read-container"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-switch-book-from-read" type="button" class="btn-secondary">更换经书</button>
+        <button type="button" class="btn-primary" data-close-modal>合卷收起</button>
       </div>
     </div>
   </div>
@@ -353,20 +435,32 @@
       <div class="ledger-summary-grid">
         <div class="ledger-stat">
           <div id="stat-incense" class="ledger-stat-val">0</div>
-          <div class="ledger-stat-label">敬香次数</div>
+          <div class="ledger-stat-label">敬香</div>
         </div>
         <div class="ledger-stat">
           <div id="stat-lamps" class="ledger-stat-val">0</div>
-          <div class="ledger-stat-label">供灯盏数</div>
+          <div class="ledger-stat-label">供灯</div>
+        </div>
+        <div class="ledger-stat">
+          <div id="stat-flowers" class="ledger-stat-val">0</div>
+          <div class="ledger-stat-label">供花</div>
+        </div>
+        <div class="ledger-stat">
+          <div id="stat-books" class="ledger-stat-val">0</div>
+          <div class="ledger-stat-label">供书</div>
+        </div>
+        <div class="ledger-stat">
+          <div id="stat-lots" class="ledger-stat-val">0</div>
+          <div class="ledger-stat-label">求签</div>
         </div>
         <div class="ledger-stat">
           <div id="stat-chant" class="ledger-stat-val">0</div>
-          <div class="ledger-stat-label">念咒总数</div>
+          <div class="ledger-stat-label">念咒</div>
         </div>
       </div>
 
       <div class="ledger-tabs" role="tablist">
-        <button id="tab-ledger-incense" type="button" class="ledger-tab is-active" role="tab" aria-selected="true">香火与灯愿</button>
+        <button id="tab-ledger-incense" type="button" class="ledger-tab is-active" role="tab" aria-selected="true">供养记录</button>
         <button id="tab-ledger-lots" type="button" class="ledger-tab" role="tab" aria-selected="false">历史签文</button>
       </div>
 

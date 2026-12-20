@@ -18,6 +18,8 @@ const DEFAULT_STATE = {
   rainVolume: 0,
   selectedTrackId: 'tara-lotus',
   activeIncense: {},
+  activeFlowers: {},
+  activeBooks: {},
   lamps: {},
   chant: {
     total: 0,
@@ -27,6 +29,8 @@ const DEFAULT_STATE = {
   totals: {
     incenseOfferings: 0,
     lampsLit: 0,
+    flowersOffered: 0,
+    booksOffered: 0,
     lotsDrawn: 0
   },
   ledger: {
@@ -55,6 +59,8 @@ export function loadState() {
         lots: Array.isArray(parsed?.ledger?.lots) ? parsed.ledger.lots.slice(0, 60) : []
       },
       activeIncense: parsed.activeIncense || {},
+      activeFlowers: parsed.activeFlowers || {},
+      activeBooks: parsed.activeBooks || {},
       lamps: parsed.lamps || {}
     };
     if (merged.chant.todayDate !== todayKey()) {

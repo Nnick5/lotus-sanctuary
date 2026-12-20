@@ -1,0 +1,99 @@
+{
+  "flowers": [
+    {
+      "id": "white-lotus",
+      "name": "青瓷白莲",
+      "subtitle": "清净庄严 · 推荐观音与绿度母殿",
+      "tag": "清净 · 善缘",
+      "durationHours": 24,
+      "image": "assets/offerings/flower-lotus-white.png",
+      "petalColor": "#faf6ef",
+      "blessing": "以净莲供养十方诸佛，愿心如白莲不染尘埃、清净欢喜。"
+    },
+    {
+      "id": "gold-orchid",
+      "name": "古铜金菊幽兰",
+      "subtitle": "福慧芬芳 · 诸殿皆宜",
+      "tag": "福慧 · 康泰",
+      "durationHours": 24,
+      "image": "assets/offerings/flower-orchid-gold.png",
+      "petalColor": "#f4d38a",
+      "blessing": "以金菊幽兰虔诚供佛，愿福慧绵长、家宅安和、人缘芬芳。"
+    },
+    {
+      "id": "crimson-lotus",
+      "name": "朱铜红莲杨柳",
+      "subtitle": "慈悲瑞花 · 推荐黑财神与绿度母殿",
+      "tag": "吉祥 · 满愿",
+      "durationHours": 24,
+      "image": "assets/offerings/flower-lotus-crimson.png",
+      "petalColor": "#f4b9c4",
+      "blessing": "以吉祥红莲敬献宝殿，愿诸愿圆成、善缘常伴、法喜充满。"
+    }
+  ],
+  "books": [
+    {
+      "id": "heart-sutra",
+      "name": "《般若波罗蜜多心经》",
+      "shortName": "般若心经",
+      "tag": "开智 · 离苦",
+      "recommendedFor": ["avalokiteshvara"],
+      "durationDays": 7,
+      "image": "assets/offerings/sutra-stitched.png",
+      "blessing": "诚心供奉《般若波罗蜜多心经》，愿照见清明、远离颠倒梦想、心无挂碍。",
+      "excerpt": [
+        "观自在菩萨，行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。",
+        "心无挂碍；无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。",
+        "故说般若波罗蜜多咒，即说咒曰：揭谛揭谛，波罗揭谛，波罗僧揭谛，菩提萨婆诃。"
+      ],
+      "dedication": "愿以此供经功德，普及于一切，身心清净，智慧明朗，诸苦悉消除。"
+    },
+    {
+      "id": "tara-praises",
+      "name": "《圣救度佛母二十一种礼赞经》",
+      "shortName": "度母礼赞经",
+      "tag": "息灾 · 满愿",
+      "recommendedFor": ["green-tara"],
+      "durationDays": 7,
+      "image": "assets/offerings/sutra-pecha.png",
+      "blessing": "诚心供奉《圣救度佛母二十一种礼赞经》，愿度母慈光速救诸难、善愿早成。",
+      "excerpt": [
+        "嗡！礼敬至尊圣救度母。礼敬救度速勇母，目如刹那闪电光，三域怙主莲花面，花蕊绽放中现身。",
+        "礼敬秋月百聚母，圆满光芒照十方，千星聚集威光炽，极为耀眼妙庄严。",
+        "愿离一切内外障难，身心安乐，善法增上，所求正愿悉皆圆成。"
+      ],
+      "dedication": "愿以此供经功德，回向父母亲友平安顺遂，一切有情远离畏惧。"
+    },
+    {
+      "id": "mahakala-praise",
+      "name": "《大黑天护法赞颂经》",
+      "shortName": "大黑天护法经",
+      "tag": "除障 · 聚福",
+      "recommendedFor": ["mahakala"],
+      "durationDays": 7,
+      "image": "assets/offerings/sutra-pecha.png",
+      "blessing": "诚心供奉《大黑天护法赞颂经》，愿违缘息灭、正财丰盈、事业稳固。",
+      "excerpt": [
+        "顶礼具德六臂大黑天，智慧威光遍照十方界，手持钺刀宝碗破诸魔，护持正法善信永无忧。",
+        "愿以清净信义行商道，广结善缘不生贪吝心，福德智慧双资粮圆满，家宅安宁财库常丰盈。"
+      ],
+      "dedication": "愿以此供经功德，遣除事业与生活一切违缘，护佑正财增长、广利众生。"
+    },
+    {
+      "id": "diamond-sutra",
+      "name": "《金刚般若波罗蜜经》",
+      "shortName": "金刚经",
+      "tag": "破执 · 明心",
+      "recommendedFor": ["green-tara", "mahakala", "avalokiteshvara"],
+      "durationDays": 7,
+      "image": "assets/offerings/sutra-stitched.png",
+      "blessing": "诚心供奉《金刚般若波罗蜜经》，愿生清净心、应无所住而行布施。",
+      "excerpt": [
+        "凡所有相，皆是虚妄。若见诸相非相，即见如来。",
+        "应无所住而生其心。",
+        "一切有为法，如梦幻泡影，如露亦如电，应作如是观。"
+      ],
+      "dedication": "愿以此供经法布施功德，开显无上般若智慧，烦恼轻、福报增。"
+    }
+  ]
+}

@@ -155,3 +155,35 @@ export function getLampPositions(isMobile = false) {
     { index: 6, label: '回向灯', x: '84%', y: '14px', scale: 0.92, z: 3 }
   ];
 }
+
+/**
+ * Compute remaining validity of a flower or scripture offering.
+ * @param {{ offeredAt: number, durationMs: number } | null | undefined} entry
+ * @param {number} nowMs
+ */
+export function calculateOfferingRemaining(entry, nowMs) {
+  if (!entry || typeof entry.offeredAt !== 'number' || typeof entry.durationMs !== 'number' || entry.durationMs <= 0) {
+    return { active: false, remainingMs: 0, ratio: 0 };
+  }
+  const elapsed = Math.max(0, nowMs - entry.offeredAt);
+  const remainingMs = Math.max(0, entry.durationMs - elapsed);
+  return {
+    active: remainingMs > 0,
+    remainingMs,
+    ratio: remainingMs / entry.durationMs
+  };
+}
+
+/**
+ * Format long offering durations (hours / days) cleanly in Chinese.
+ */
+export function formatOfferingDuration(ms) {
+  if (ms <= 0) return '已圆满';
+  const totalMins = Math.ceil(ms / 60_000);
+  const days = Math.floor(totalMins / (60 * 24));
+  const hours = Math.floor((totalMins % (60 * 24)) / 60);
+  const mins = totalMins % 60;
+  if (days > 0) return `${days}天${hours}时`;
+  if (hours > 0) return `${hours}时${mins}分`;
+  return `${mins}分钟`;
+}

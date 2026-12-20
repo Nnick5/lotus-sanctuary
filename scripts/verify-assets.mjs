@@ -107,7 +107,29 @@ if (tracks) {
   console.log(`Tracks verified: ${tracks.tracks?.length} built-in tracks`);
 }
 
-// 3. Validate static UI & manifest assets
+// 3. Validate offerings.json (flowers & sutras)
+const offerings = readJson('data/offerings.json');
+if (offerings) {
+  if (!Array.isArray(offerings.flowers) || offerings.flowers.length === 0) {
+    fail('offerings.json must contain flowers');
+  }
+  for (const fl of offerings.flowers || []) {
+    if (!fl.id || !fl.name || !fl.blessing) fail(`Invalid flower entry: ${fl.id}`);
+    checkAsset(fl.image, `flower:${fl.id}`);
+  }
+  if (!Array.isArray(offerings.books) || offerings.books.length === 0) {
+    fail('offerings.json must contain books');
+  }
+  for (const bk of offerings.books || []) {
+    if (!bk.id || !bk.name || !bk.shortName || !Array.isArray(bk.excerpt) || bk.excerpt.length === 0) {
+      fail(`Invalid book entry: ${bk.id}`);
+    }
+    checkAsset(bk.image, `book:${bk.id}`);
+  }
+  console.log(`Offerings verified: ${offerings.flowers?.length} flowers, ${offerings.books?.length} sutras`);
+}
+
+// 4. Validate static UI & manifest assets
 checkAsset('assets/ui/lot-cylinder.png', 'ui.lot-cylinder');
 checkAsset('assets/ui/icon-192.png', 'pwa.icon-192');
 checkAsset('assets/ui/icon-512.png', 'pwa.icon-512');

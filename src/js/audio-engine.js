@@ -559,4 +559,21 @@ export class AudioEngine {
 
     window.setTimeout(() => this.playTempleBell(), 360);
   }
+
+  playFlowerChime() {
+    const ctx = this._ensureContext();
+    if (!ctx) return;
+    const notes = [440.0, 587.33, 659.25];
+    notes.forEach((f, idx) => {
+      window.setTimeout(() => this._playPluck(f, 0.085, 3.6), idx * 140);
+    });
+    window.setTimeout(() => this._strikeBowlInternal(293.66, 0.14, this.sfxGain, 5.2), 260);
+  }
+
+  playSutraChime() {
+    const ctx = this._ensureContext();
+    if (!ctx) return;
+    this._strikeBowlInternal(196.0, 0.22, this.sfxGain, 7.0);
+    window.setTimeout(() => this._playPluck(587.33, 0.075, 4.2), 280);
+  }
 }

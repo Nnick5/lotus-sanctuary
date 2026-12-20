@@ -520,3 +520,90 @@
 body.zen-mode .altar-arrangement {
   margin-bottom: clamp(28px, 4.5vh, 46px);
 }
+
+/* Foreground Offered Flower Vase (left wing) & Scripture Stand (right wing) */
+.altar-offering {
+  position: absolute;
+  bottom: 4px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 720ms var(--ease-gentle), transform 520ms var(--ease-calm), filter 320ms ease;
+}
+
+.altar-offering.is-present {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.altar-offering::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -4px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.3) 58%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.altar-offering img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
+  pointer-events: none;
+}
+
+.altar-offering--flower {
+  left: -4%;
+  bottom: 10px;
+  width: clamp(92px, 8.8vw, 126px);
+  transform-origin: bottom center;
+}
+
+.altar-offering--flower.is-present img {
+  animation: flower-breeze 9s ease-in-out infinite alternate;
+}
+
+.altar-offering--flower:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 0 18px rgba(246, 224, 178, 0.28));
+}
+
+@keyframes flower-breeze {
+  0% { transform: rotate(-0.9deg); }
+  100% { transform: rotate(1.1deg); }
+}
+
+.altar-offering--book {
+  right: -4%;
+  bottom: 10px;
+  width: clamp(98px, 9.6vw, 136px);
+  transform-origin: bottom center;
+}
+
+.altar-offering--book:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: drop-shadow(0 0 20px rgba(240, 213, 156, 0.36));
+}
+
+.altar-offering.is-entering {
+  animation: offering-appear 820ms var(--ease-calm) both;
+}
+
+@keyframes offering-appear {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

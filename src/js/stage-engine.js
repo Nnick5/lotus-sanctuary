@@ -113,7 +113,7 @@ export class StageEngine {
     };
   }
 
-  _spawnPetal(fromTop = true) {
+  _spawnPetal(fromTop = true, customColor = null) {
     this.petals.push({
       x: Math.random() * this.width,
       y: fromTop ? -18 - Math.random() * 40 : Math.random() * this.height * 0.4,
@@ -124,8 +124,9 @@ export class StageEngine {
       vrot: (Math.random() - 0.5) * 1.1,
       swayPhase: Math.random() * Math.PI * 2,
       swayAmp: 14 + Math.random() * 24,
-      alpha: 0.22 + Math.random() * 0.34,
-      pink: Math.random() < 0.3
+      alpha: 0.28 + Math.random() * 0.36,
+      pink: Math.random() < 0.3,
+      customColor
     });
   }
 
@@ -140,6 +141,13 @@ export class StageEngine {
     this.atmosphere = mode === 'embers' || mode === 'moonlight' ? mode : 'lotus';
     if (this.atmosphere === 'embers') {
       this.petals = [];
+    }
+  }
+
+  triggerFlowerOffering(petalColor = '#faf6ef') {
+    if (this.reducedMotion) return;
+    for (let i = 0; i < 14; i += 1) {
+      this._spawnPetal(true, petalColor);
     }
   }
 
@@ -310,9 +318,9 @@ export class StageEngine {
       ctx.rotate(p.rot);
       ctx.scale(1, 0.52);
       ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = this.atmosphere === 'moonlight'
+      ctx.fillStyle = p.customColor || (this.atmosphere === 'moonlight'
         ? '#faf9f5'
-        : (p.pink ? '#f5d7dc' : '#f8f5ec');
+        : (p.pink ? '#f5d7dc' : '#f8f5ec'));
       ctx.beginPath();
       ctx.moveTo(0, -p.size);
       ctx.quadraticCurveTo(p.size * 0.9, 0, 0, p.size);

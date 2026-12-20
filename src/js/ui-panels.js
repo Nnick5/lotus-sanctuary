@@ -151,6 +151,9 @@ export class UIPanels {
   renderLedgerDrawer() {
     document.getElementById('stat-incense').textContent = String(this.app.state.totals.incenseOfferings || 0);
     document.getElementById('stat-lamps').textContent = String(this.app.state.totals.lampsLit || 0);
+    document.getElementById('stat-flowers').textContent = String(this.app.state.totals.flowersOffered || 0);
+    document.getElementById('stat-books').textContent = String(this.app.state.totals.booksOffered || 0);
+    document.getElementById('stat-lots').textContent = String(this.app.state.totals.lotsDrawn || 0);
     document.getElementById('stat-chant').textContent = String(this.app.state.chant.total || 0);
 
     const tInc = document.getElementById('tab-ledger-incense');
@@ -163,13 +166,13 @@ export class UIPanels {
     if (this.ledgerTab === 'incense') {
       const items = this.app.state.ledger.incense || [];
       if (!items.length) {
-        this.ledgerListEl.innerHTML = '<p class="ledger-empty">尚无香火与供灯记录。<br>敬献一炷清香或点亮一盏酥油灯，皆会静静记于此处。</p>';
+        this.ledgerListEl.innerHTML = '<p class="ledger-empty">尚无供养记录。<br>敬献清香、供灯、供花或供书，皆会静静记于此处。</p>';
         return;
       }
       this.ledgerListEl.innerHTML = items.map((it) => `
         <article class="ledger-item">
           <div class="ledger-item-head">
-            <span>${this._escape(it.title)}</span>
+            <span>${this._escape(it.templeName ? `${it.templeName} · ` : '')}${this._escape(it.title)}</span>
             <time class="ledger-item-time">${formatTimestamp(it.at)}</time>
           </div>
           <p class="ledger-item-text">${this._escape(it.wish || '')}</p>

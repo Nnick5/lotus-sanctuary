@@ -10,6 +10,10 @@ export const ICONS = {
 
   lamp: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c1.9 2.3 2.8 4 2.8 5.4a2.8 2.8 0 1 1-5.6 0c0-1.4.9-3.1 2.8-5.4Z"/><path d="M6.5 14h11l-1.1 2.6a2.6 2.6 0 0 1-2.4 1.6h-4a2.6 2.6 0 0 1-2.4-1.6L6.5 14Z"/><path d="M12 18.2V21"/><path d="M8.8 21h6.4"/></svg>`,
 
+  flower: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V21"/><path d="M12 18.5c-2.2 0-4-1.2-4.6-3.1 1.9-.2 3.6.7 4.6 2.3"/><path d="M12 18.5c2.2 0 4-1.2 4.6-3.1-1.9-.2-3.6.7-4.6 2.3"/><path d="M12 4.2c1.8 2.1 2.5 4.2 2.5 6.1 0 2-1.1 3.4-2.5 4.2-1.4-.8-2.5-2.2-2.5-4.2 0-1.9.7-4 2.5-6.1Z"/><path d="M9.6 13.4c-2.2-.3-4-1.8-4.5-4.1 2 .5 3.6 1.7 4.4 3.4"/><path d="M14.4 13.4c2.2-.3 4-1.8 4.5-4.1-2 .5-3.6 1.7-4.4 3.4"/></svg>`,
+
+  sutra: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.4-4.7-1.9-7.5-1.5v12.5c2.8-.4 5.5.1 7.5 1.5"/><path d="M12 6.5c2-1.4 4.7-1.9 7.5-1.5v12.5c-2.8-.4-5.5.1-7.5 1.5"/><path d="M12 6.5V19"/><path d="M7.5 9.2h2.2M7.5 12.2h2.2M14.3 9.2h2.2M14.3 12.2h2.2"/></svg>`,
+
   lots: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 10 8.2 4.5"/><path d="M12 10V3.5"/><path d="M14.5 10 15.8 4.5"/><rect x="7" y="10" width="10" height="10.5" rx="2"/><path d="M7 13.2h10"/><path d="M7 17.6h10"/></svg>`,
 
   chant: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.2" fill="currentColor"/><circle cx="17.7" cy="6.3" r="1.1" fill="currentColor"/><circle cx="20" cy="12" r="1.1" fill="currentColor"/><circle cx="17.7" cy="17.7" r="1.1" fill="currentColor"/><circle cx="12" cy="20" r="1.1" fill="currentColor"/><circle cx="6.3" cy="17.7" r="1.1" fill="currentColor"/><circle cx="4" cy="12" r="1.1" fill="currentColor"/><circle cx="6.3" cy="6.3" r="1.1" fill="currentColor"/></svg>`,

@@ -4,6 +4,7 @@ import { ChantRitual } from './ritual-chant.js';
 import { IncenseRitual } from './ritual-incense.js';
 import { LampsRitual } from './ritual-lamps.js';
 import { LotsRitual } from './ritual-lots.js';
+import { OfferingsRitual } from './ritual-offerings.js';
 import { StageEngine } from './stage-engine.js';
 import { listCustomTracks, loadState, saveState } from './store.js';
 import { UIPanels } from './ui-panels.js';
@@ -14,6 +15,7 @@ class LotusSanctuaryApp {
     this.templesConfig = null;
     this.currentTemple = null;
     this.lotsData = null;
+    this.offeringsData = null;
     this.builtinTracks = [];
     this.customTracks = [];
     this.haloTimer = null;
@@ -28,12 +30,14 @@ class LotusSanctuaryApp {
   async init() {
     this._hydrateIcons();
 
-    const [templesRes, tracksRes] = await Promise.all([
+    const [templesRes, tracksRes, offeringsRes] = await Promise.all([
       fetch('data/temples.json'),
-      fetch('data/tracks.json')
+      fetch('data/tracks.json'),
+      fetch('data/offerings.json')
     ]);
     this.templesConfig = await templesRes.json();
     const tracksJson = await tracksRes.json();
+    this.offeringsData = await offeringsRes.json();
     this.builtinTracks = tracksJson.tracks || [];
     this.customTracks = await listCustomTracks();
 
@@ -48,6 +52,7 @@ class LotusSanctuaryApp {
 
     this.incense = new IncenseRitual(this);
     this.lamps = new LampsRitual(this);
+    this.offerings = new OfferingsRitual(this);
     this.lots = new LotsRitual(this);
     this.chant = new ChantRitual(this);
     this.panels = new UIPanels(this);
@@ -121,6 +126,7 @@ class LotusSanctuaryApp {
     this.stage?.setAtmosphere(temple.atmosphere || 'lotus');
     this.incense.syncBurnState(false, true);
     this.lamps.renderAltar();
+    this.offerings.syncAltarOfferings(false, false);
     this.applyLighting(this.state.lighting || 'night', false);
 
     // Gently align default track when switching between temples (unless user plays a custom track)
@@ -158,7 +164,9 @@ class LotusSanctuaryApp {
   _bindChrome() {
     document.getElementById('dock-incense').addEventListener('click', () => this.incense.openModal());
     document.getElementById('dock-lamps').addEventListener('click', () => this.lamps.openModal());
+    document.getElementById('dock-flower').addEventListener('click', () => this.offerings.openFlowerModal());
     document.getElementById('dock-lots').addEventListener('click', () => this.lots.openModal());
+    document.getElementById('dock-book').addEventListener('click', () => this.offerings.openBookModal());
     document.getElementById('dock-chant').addEventListener('click', () => this.chant.toggle());
     document.getElementById('dock-audio').addEventListener('click', () => {
       this.panels.renderAudioDrawer();

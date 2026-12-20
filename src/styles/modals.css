@@ -1108,6 +1108,8 @@
   font-family: var(--font-body);
   font-size: 0.72rem;
   color: var(--color-subtle-foreground);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ledger-item-text {
@@ -1256,3 +1258,217 @@
   border: 1px solid rgba(212, 175, 106, 0.3);
   margin-bottom: 1rem;
 }
+
+/* Flower & Scripture Offering Modals */
+.offering-status-note {
+  margin-bottom: 0.95rem;
+  padding: 0.62rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(212, 175, 106, 0.11);
+  border: 1px solid rgba(212, 175, 106, 0.34);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-gold-bright);
+}
+
+.offering-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
+}
+
+.offering-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-calm), box-shadow var(--dur-fast) ease;
+}
+
+.offering-card:hover {
+  border-color: var(--color-border);
+  background: rgba(212, 175, 106, 0.08);
+  transform: translateY(-2px);
+}
+
+.offering-card.is-selected {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 106, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 106, 0.28), 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.offering-card-art {
+  width: 100%;
+  height: 102px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+  border-radius: var(--radius-sm);
+  background: radial-gradient(ellipse at 50% 82%, rgba(212, 175, 106, 0.14) 0%, transparent 72%);
+}
+
+.offering-card-art img {
+  max-height: 98px;
+  max-width: 90%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+}
+
+.offering-card-name {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  letter-spacing: 0.1em;
+}
+
+.offering-card-tag {
+  font-size: 0.73rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.4;
+}
+
+/* Scripture Offering List & Preview */
+.sutra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+
+.sutra-option {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.035);
+  border: 1px solid var(--color-border-subtle);
+  text-align: left;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-calm);
+}
+
+.sutra-option:hover {
+  border-color: var(--color-border);
+  background: rgba(212, 175, 106, 0.08);
+}
+
+.sutra-option.is-selected {
+  border-color: var(--color-gold);
+  background: rgba(212, 175, 106, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 106, 0.25);
+}
+
+.sutra-option-art {
+  width: 68px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+}
+
+.sutra-option-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sutra-option-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  letter-spacing: 0.06em;
+}
+
+.sutra-rec-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-gold-bright);
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  background: rgba(46, 125, 99, 0.28);
+}
+
+[data-temple="mahakala"] .sutra-rec-tag {
+  background: rgba(158, 52, 36, 0.3);
+}
+
+[data-temple="avalokiteshvara"] .sutra-rec-tag {
+  background: rgba(59, 105, 138, 0.32);
+}
+
+.sutra-option-tag {
+  font-size: 0.76rem;
+  color: var(--color-muted-foreground);
+  margin-top: 0.22rem;
+}
+
+.sutra-preview-box {
+  margin-bottom: 1rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: rgba(242, 236, 225, 0.04);
+  border-left: 3px solid var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  line-height: 1.72;
+  letter-spacing: 0.08em;
+  color: var(--color-foreground);
+}
+
+/* Sutra Reader Rice-Paper Details */
+.sutra-read-thumb {
+  width: 68px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+}
+
+.sutra-excerpt-box {
+  margin: 1.15rem 0;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(157, 126, 74, 0.09);
+  border-top: 1px solid rgba(157, 126, 74, 0.35);
+  border-bottom: 1px solid rgba(157, 126, 74, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sutra-verse {
+  font-family: var(--font-heading);
+  font-size: 1.04rem;
+  line-height: 1.95;
+  letter-spacing: 0.12em;
+  color: #1e160f;
+  text-indent: 2em;
+}
+
+.sutra-user-wish {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(90, 76, 61, 0.28);
+  font-size: 0.84rem;
+  color: #3a2d20;
+}
+

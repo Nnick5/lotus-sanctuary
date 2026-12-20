@@ -44,23 +44,40 @@
     width: clamp(92px, 26vw, 118px);
   }
 
+  .altar-offering--flower {
+    left: 2%;
+    bottom: 52px;
+    width: clamp(66px, 19vw, 84px);
+  }
+
+  .altar-offering--book {
+    right: 2%;
+    bottom: 48px;
+    width: clamp(70px, 20vw, 88px);
+  }
+
   .ritual-dock {
     width: 100%;
-    max-width: 440px;
+    max-width: 460px;
     justify-content: space-between;
-    padding: 0.32rem 0.35rem;
-    gap: 0.12rem;
+    padding: 0.26rem 0.24rem;
+    gap: 0.06rem;
   }
 
   .dock-btn {
     flex: 1;
-    min-width: 0;
+    min-width: 44px;
     flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.38rem 0.2rem;
+    gap: 0.16rem;
+    padding: 0.34rem 0.08rem;
     min-height: 54px;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+  }
+
+  .dock-btn .icon {
+    width: 18px;
+    height: 18px;
   }
 
   .dock-dot {
@@ -70,7 +87,7 @@
 
   .dock-badge {
     top: 3px;
-    right: calc(50% - 22px);
+    right: calc(50% - 21px);
   }
 
   .incense-status-pill {
@@ -96,12 +113,32 @@
     bottom: max(84px, calc(72px + env(safe-area-inset-bottom)));
   }
 
-  .incense-grid {
+  .incense-grid,
+  .offering-grid {
     gap: 0.45rem;
   }
 
-  .incense-option {
-    padding: 0.75rem 0.35rem;
+  .incense-option,
+  .offering-card {
+    padding: 0.65rem 0.28rem;
+  }
+
+  .offering-card-art {
+    height: 86px;
+  }
+
+  .offering-card-art img {
+    max-height: 82px;
+  }
+
+  .offering-card-name {
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .offering-card-tag {
+    font-size: 0.68rem;
   }
 
   .lot-aspects {
@@ -150,6 +187,6 @@
   }
 
   .altar-arrangement {
-    width: 820px;
+    width: 880px;
   }
 }

@@ -41,6 +41,10 @@
   background: linear-gradient(165deg, rgba(28, 17, 14, 0.97) 0%, rgba(12, 8, 7, 0.98) 100%);
 }
 
+[data-temple="avalokiteshvara"] .modal-card {
+  background: linear-gradient(165deg, rgba(14, 22, 33, 0.96) 0%, rgba(8, 12, 18, 0.98) 100%);
+}
+
 .modal-backdrop.is-open .modal-card {
   transform: translateY(0) scale(1);
 }
@@ -654,6 +658,11 @@
   color: #84281b;
 }
 
+[data-temple="avalokiteshvara"] .lot-section-heading,
+[data-temple="avalokiteshvara"] .lot-aspect-item strong {
+  color: #275273;
+}
+
 .lot-summary {
   font-size: 0.92rem;
   line-height: 1.72;
@@ -686,6 +695,11 @@
   background: rgba(158, 52, 36, 0.09);
 }
 
+[data-temple="avalokiteshvara"] .lot-aspect-item.is-highlighted {
+  border-color: rgba(59, 105, 138, 0.55);
+  background: rgba(59, 105, 138, 0.1);
+}
+
 .lot-aspect-item strong {
   color: #215946;
   font-weight: 600;
@@ -711,6 +725,16 @@
 
 [data-temple="mahakala"] .lot-action-note {
   color: #633b30;
+}
+
+[data-temple="avalokiteshvara"] .lot-blessing-box {
+  background: rgba(59, 105, 138, 0.09);
+  border-left-color: #3b698a;
+  color: #1b2d3b;
+}
+
+[data-temple="avalokiteshvara"] .lot-action-note {
+  color: #365266;
 }
 
 .lot-action-note {
@@ -1208,6 +1232,17 @@
 [data-temple="mahakala"] .temple-card-status,
 [data-temple="mahakala"] .drawer-now-playing {
   background: rgba(158, 52, 36, 0.22);
+}
+
+[data-temple="avalokiteshvara"] .drawer-panel {
+  background: linear-gradient(175deg, rgba(13, 21, 31, 0.97) 0%, rgba(7, 11, 17, 0.98) 100%);
+}
+
+[data-temple="avalokiteshvara"] .track-item.is-active,
+[data-temple="avalokiteshvara"] .temple-card.is-current,
+[data-temple="avalokiteshvara"] .temple-card-status,
+[data-temple="avalokiteshvara"] .drawer-now-playing {
+  background: rgba(59, 105, 138, 0.24);
 }
 
 .drawer-now-playing {

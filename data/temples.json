@@ -149,11 +149,75 @@
     },
     {
       "id": "avalokiteshvara",
-      "status": "coming_soon",
+      "status": "open",
       "name": "观音宝殿",
       "hallTitle": "紫竹禅院",
-      "subtitle": "大慈大悲观世音菩萨",
-      "eraNote": "规划筹建中 · 寻声救苦"
+      "subtitle": "大慈大悲观世音菩萨 · 寻声救苦",
+      "eraNote": "第三座开放 · 甘露疗愈 · 平安顺心",
+      "atmosphere": "moonlight",
+      "lightingLabels": {
+        "night": "水月禅夜",
+        "morning": "南海晨光"
+      },
+      "mantra": {
+        "zh": "嗡 嘛 呢 叭 咪 吽",
+        "sanskrit": "Oṃ Maṇi Padme Hūṃ",
+        "meaning": "礼敬大慈大悲观世音菩萨，愿甘露法水遍洒十方，息灭烦恼忧苦，护佑身心安康、阖家平安。"
+      },
+      "accent": "#3B698A",
+      "accentBright": "#6498BC",
+      "images": {
+        "thumb": "assets/temples/avalokiteshvara/thumb.jpg",
+        "night": {
+          "desktop": "assets/temples/avalokiteshvara/sanctuary-desktop-night.jpg",
+          "mobile": "assets/temples/avalokiteshvara/sanctuary-mobile-night.jpg"
+        },
+        "morning": {
+          "desktop": "assets/temples/avalokiteshvara/sanctuary-desktop-morning.jpg",
+          "mobile": "assets/temples/avalokiteshvara/sanctuary-mobile-morning.jpg"
+        },
+        "censer": "assets/temples/green-tara/censer-bronze.png",
+        "mandala": "assets/ui/mandala-halo.jpg"
+      },
+      "lotsFile": "data/lots-avalokiteshvara.json",
+      "defaultTrackId": "guanyin-moon",
+      "incenseTypes": [
+        {
+          "id": "white-sandalwood",
+          "name": "白檀慈悲香",
+          "count": 3,
+          "durationMin": 15,
+          "stickColor": "#9d8364",
+          "smokeTint": "238, 240, 244",
+          "tag": "解忧 · 平安",
+          "blessing": "三炷白檀慈悲香，愿观音甘露润心，百忧尽消。"
+        },
+        {
+          "id": "nectar-calm",
+          "name": "甘露静心香",
+          "count": 3,
+          "durationMin": 25,
+          "stickColor": "#6f6454",
+          "smokeTint": "222, 234, 244",
+          "tag": "家宅 · 康泰",
+          "blessing": "甘露清香绕紫竹，愿阖家平安，长辈康泰。"
+        },
+        {
+          "id": "blue-lotus",
+          "name": "青莲祈福香",
+          "count": 1,
+          "durationMin": 20,
+          "stickColor": "#536e7e",
+          "smokeTint": "214, 232, 242",
+          "tag": "专念 · 善缘",
+          "blessing": "一炷青莲心香，愿寻声救苦，善愿圆成。"
+        }
+      ],
+      "anchors": {
+        "haloDesktop": { "x": 50, "y": 26 },
+        "haloMobile": { "x": 50, "y": 42 },
+        "lampCount": 7
+      }
     },
     {
       "id": "medicine-buddha",
@@ -162,6 +226,14 @@
       "hallTitle": "净琉璃阁",
       "subtitle": "消灾延寿药师佛",
       "eraNote": "规划筹建中 · 身心康泰"
+    },
+    {
+      "id": "manjushri",
+      "status": "coming_soon",
+      "name": "文殊智慧殿",
+      "hallTitle": "清凉慧堂",
+      "subtitle": "大智文殊师利菩萨",
+      "eraNote": "规划筹建中 · 开智明心"
     }
   ]
 }

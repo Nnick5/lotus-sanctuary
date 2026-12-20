@@ -356,6 +356,27 @@ export class AudioEngine {
       return;
     }
 
+    if (preset === 'guanyinMoon') {
+      // Serene G-major Water-Moon harmonic pad (G2 + D3 + G3) + airy crystal pentatonic chimes
+      this._startDrone([98.0, 146.83, 196.0], 0.14);
+      const scale = [392.0, 440.0, 493.88, 587.33, 659.25, 783.99, 880.0];
+      const motif = [0, 3, 4, 5, 3, 2, 1, 0, 2, 3, 5, 6, 5, 4, 3];
+      let step = 0;
+      const loop = () => {
+        if (!this.isPlaying) return;
+        const note = scale[motif[step % motif.length]];
+        this._playPluck(note, 0.065, 4.6);
+        if (step % 6 === 0) {
+          this._strikeBowlInternal(step % 12 === 0 ? 196.0 : 293.66, 0.11, this.musicGain, 8.6);
+        }
+        step += 1;
+        this.schedulerTimer = window.setTimeout(loop, 2100 + Math.random() * 1500);
+      };
+      this._strikeBowlInternal(196.0, 0.13, this.musicGain, 9.0);
+      this.schedulerTimer = window.setTimeout(loop, 1300);
+      return;
+    }
+
     if (preset === 'taraLotus') {
       this._startDrone([73.42, 110.0, 146.83], 0.16);
       let step = 0;

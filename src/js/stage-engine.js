@@ -131,13 +131,13 @@ export class StageEngine {
 
   setLighting(mode) {
     this.lighting = mode;
-    if (mode === 'morning' && this.atmosphere === 'lotus' && this.petals.length < 10 && !this.reducedMotion) {
+    if (mode === 'morning' && this.atmosphere !== 'embers' && this.petals.length < 10 && !this.reducedMotion) {
       for (let i = 0; i < 8; i += 1) this._spawnPetal(false);
     }
   }
 
   setAtmosphere(mode) {
-    this.atmosphere = mode === 'embers' ? 'embers' : 'lotus';
+    this.atmosphere = mode === 'embers' || mode === 'moonlight' ? mode : 'lotus';
     if (this.atmosphere === 'embers') {
       this.petals = [];
     }
@@ -156,7 +156,7 @@ export class StageEngine {
       speed: 145 + strength * 55,
       gold: true
     });
-    if (strength >= 1.2 && !this.reducedMotion && this.atmosphere === 'lotus') {
+    if (strength >= 1.2 && !this.reducedMotion && this.atmosphere !== 'embers') {
       for (let i = 0; i < 9; i += 1) this._spawnPetal(true);
     }
   }
@@ -202,8 +202,8 @@ export class StageEngine {
       this.stageEl.style.setProperty('--py', `${this.curPy.toFixed(2)}px`);
     }
 
-    // Update dust motes / rising golden-crimson embers
-    const emberBoost = this.atmosphere === 'embers' ? 1.45 : 1;
+    // Update dust motes / rising embers / moonlit pearl dust
+    const emberBoost = this.atmosphere === 'embers' ? 1.45 : (this.atmosphere === 'moonlight' ? 0.85 : 1);
     for (let i = 0; i < this.motes.length; i += 1) {
       const m = this.motes[i];
       if (!this.reducedMotion) {
@@ -215,10 +215,10 @@ export class StageEngine {
       }
     }
 
-    // Spawn occasional lotus petals (only in lotus atmosphere)
-    if (!this.reducedMotion && this.atmosphere === 'lotus') {
-      const targetPetals = this.lighting === 'morning' ? 12 : 3;
-      if (this.petals.length < targetPetals && Math.random() < dt * (this.lighting === 'morning' ? 1.1 : 0.22)) {
+    // Spawn occasional lotus petals (in lotus & moonlight atmospheres)
+    if (!this.reducedMotion && this.atmosphere !== 'embers') {
+      const targetPetals = this.lighting === 'morning' ? 12 : (this.atmosphere === 'moonlight' ? 5 : 3);
+      if (this.petals.length < targetPetals && Math.random() < dt * (this.lighting === 'morning' ? 1.1 : 0.3)) {
         this._spawnPetal(true);
       }
     }
@@ -264,7 +264,6 @@ export class StageEngine {
         continue;
       }
       const t = s.age / s.life;
-      // Rises nearly straight near the ember, then curls gently upward
       const curlStrength = Math.pow(t, 1.35) * 19;
       const curl = Math.sin(this.elapsed * 1.35 + s.seed - t * 4.8) * curlStrength
         + Math.cos(this.elapsed * 0.6 + s.seed * 1.7) * (curlStrength * 0.35);
@@ -311,7 +310,9 @@ export class StageEngine {
       ctx.rotate(p.rot);
       ctx.scale(1, 0.52);
       ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.pink ? '#f5d7dc' : '#f8f5ec';
+      ctx.fillStyle = this.atmosphere === 'moonlight'
+        ? '#faf9f5'
+        : (p.pink ? '#f5d7dc' : '#f8f5ec');
       ctx.beginPath();
       ctx.moveTo(0, -p.size);
       ctx.quadraticCurveTo(p.size * 0.9, 0, 0, p.size);
@@ -320,7 +321,7 @@ export class StageEngine {
       ctx.restore();
     }
 
-    // 4. Warm golden dust motes & ember sparks
+    // 4. Warm golden dust motes / ember sparks / moonlit pearl dust
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < this.motes.length; i += 1) {
@@ -331,6 +332,10 @@ export class StageEngine {
         ctx.fillStyle = m.warm
           ? `rgba(255, 196, 108, ${a.toFixed(3)})`
           : `rgba(255, 118, 52, ${(a * 0.92).toFixed(3)})`;
+      } else if (this.atmosphere === 'moonlight') {
+        ctx.fillStyle = m.warm
+          ? `rgba(246, 240, 224, ${a.toFixed(3)})`
+          : `rgba(186, 218, 242, ${(a * 0.88).toFixed(3)})`;
       } else {
         ctx.fillStyle = m.warm
           ? `rgba(246, 218, 152, ${a.toFixed(3)})`
@@ -351,7 +356,9 @@ export class StageEngine {
       ctx.globalCompositeOperation = 'screen';
       ctx.strokeStyle = this.atmosphere === 'embers'
         ? `rgba(255, 188, 96, ${a.toFixed(3)})`
-        : `rgba(240, 213, 156, ${a.toFixed(3)})`;
+        : (this.atmosphere === 'moonlight'
+          ? `rgba(226, 238, 248, ${a.toFixed(3)})`
+          : `rgba(240, 213, 156, ${a.toFixed(3)})`);
       ctx.lineWidth = Math.max(1, 2.5 * (1 - t));
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
@@ -365,7 +372,9 @@ export class StageEngine {
     const baseAlpha = (this.lighting === 'morning' ? 0.088 : 0.058) * pulse;
     const color = this.atmosphere === 'embers'
       ? (this.lighting === 'morning' ? '255, 224, 160' : '255, 178, 92')
-      : (this.lighting === 'morning' ? '255, 248, 224' : '244, 206, 132');
+      : (this.atmosphere === 'moonlight'
+        ? (this.lighting === 'morning' ? '255, 250, 236' : '226, 236, 248')
+        : (this.lighting === 'morning' ? '255, 248, 224' : '244, 206, 132'));
 
     ctx.save();
     ctx.globalCompositeOperation = 'screen';

@@ -148,7 +148,8 @@ class LotusSanctuaryApp {
     this.persist();
 
     if (notify) {
-      this.audio.playSingingBowl(temple.id === 'mahakala' ? 146.83 : 220);
+      const pitches = { mahakala: 146.83, avalokiteshvara: 293.66 };
+      this.audio.playSingingBowl(pitches[temple.id] || 220);
       this.pulseHalo(1.1);
       this.showToast(`已步入「${temple.name} · ${temple.hallTitle}」`, 2600);
     }

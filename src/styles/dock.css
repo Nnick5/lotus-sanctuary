@@ -346,6 +346,7 @@ body.has-toast .mantra-ribbon {
   font-size: 0.76rem;
   color: var(--color-muted-foreground);
   letter-spacing: 0.04em;
+  white-space: nowrap;
   opacity: 0;
   transform: translateY(6px);
   pointer-events: none;

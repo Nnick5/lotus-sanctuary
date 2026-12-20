@@ -93,6 +93,10 @@
   filter: sepia(0.28) saturate(1.35) hue-rotate(-14deg);
 }
 
+[data-temple="avalokiteshvara"] .stage-halo {
+  filter: brightness(1.08) saturate(0.86);
+}
+
 [data-lighting="morning"] .stage-halo {
   opacity: 0.34;
 }

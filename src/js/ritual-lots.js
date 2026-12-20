@@ -379,12 +379,18 @@ export class LotsRitual {
     const lot = this.revealedLot;
     if (!lot) return;
 
-    const isMahakala = this.app.currentTemple.id === 'mahakala';
-    const accentDark = isMahakala ? '#84281b' : '#215946';
-    const accentBar = isMahakala ? '#9e3424' : '#2e7d63';
-    const accentTint = isMahakala ? 'rgba(158, 52, 36, 0.09)' : 'rgba(33, 89, 70, 0.1)';
-    const accentInk = isMahakala ? '#361d17' : '#1f332b';
-    const accentNote = isMahakala ? '#633b30' : '#3f584e';
+    const tid = this.app.currentTemple.id;
+    const palettes = {
+      mahakala: { dark: '#84281b', bar: '#9e3424', tint: 'rgba(158, 52, 36, 0.09)', ink: '#361d17', note: '#633b30' },
+      avalokiteshvara: { dark: '#275273', bar: '#3b698a', tint: 'rgba(59, 105, 138, 0.09)', ink: '#1b2d3b', note: '#365266' },
+      default: { dark: '#215946', bar: '#2e7d63', tint: 'rgba(33, 89, 70, 0.1)', ink: '#1f332b', note: '#3f584e' }
+    };
+    const pal = palettes[tid] || palettes.default;
+    const accentDark = pal.dark;
+    const accentBar = pal.bar;
+    const accentTint = pal.tint;
+    const accentInk = pal.ink;
+    const accentNote = pal.note;
     const blessingMsg = lot.deityMessage || lot.taraMessage || '';
 
     const W = 900;

@@ -19,6 +19,15 @@
       "showMantra": true
     },
     {
+      "id": "guanyin-moon",
+      "title": "南海月明 · 净瓶甘露",
+      "subtitle": "内置禅乐 · 水月清磬与柔和白玉颂钵",
+      "type": "synth",
+      "preset": "guanyinMoon",
+      "durationLabel": "循环播放",
+      "showMantra": true
+    },
+    {
       "id": "mountain-bell",
       "title": "空山梵钟 · 暮鼓晨钟",
       "subtitle": "内置禅乐 · 悠远铜钟与古殿清风",

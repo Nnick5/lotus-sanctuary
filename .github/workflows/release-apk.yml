@@ -1,10 +1,10 @@
-name: Build Android APK
+name: Build & Release Android APK
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version (e.g. 1.1.0)'
+        description: 'Release version without leading v (e.g. 1.1.0)'
         required: false
         default: '1.1.0'
   push:
@@ -15,11 +15,25 @@ permissions:
   contents: write
 
 jobs:
-  build-apk:
+  build-and-release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Resolve release version
+        id: ver
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+          else
+            VERSION="${{ github.event.inputs.version || '1.1.0' }}"
+            TAG="v${VERSION}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -27,16 +41,63 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Verify web assets & unit tests
         run: npm run check
 
       - name: Build & sign Android APK
         env:
-          APP_VERSION: ${{ github.event.inputs.version || '1.1.0' }}
+          APP_VERSION: ${{ steps.ver.outputs.version }}
         run: bash scripts/build-apk.sh
 
-      - name: Upload APK build artifact
+      - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LotusSanctuary-APK
+          name: LotusSanctuary-v${{ steps.ver.outputs.version }}-APK
           path: dist/*.apk
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          APK="dist/LotusSanctuary-v${VERSION}.apk"
+          SHA="$(sha256sum "$APK" | awk '{print $1}')"
+          NOTES_FILE="/tmp/release-notes.md"
+          cat > "$NOTES_FILE" <<EOF
+          ## 净莲电子佛堂 · Lotus Sanctuary v${VERSION}
+
+          直接下载下方 **\`LotusSanctuary-v${VERSION}.apk\`** 即可在安卓手机安装使用（约 7 MB，内置全部高清素材，**完全离线可用**）。
+
+          ### 核心功能
+          - **三座电影级主殿**：绿度母殿（翠莲古刹）、黑财神殿（炽焰宝殿 · 六臂大黑天）、观音宝殿（紫竹禅院 · 白衣水月观音），支持夜/晨双光影平滑切换与 2.5D 光影粒子特效
+          - **完整日常仪轨**：诚心上香、七盏酥油灯、**佛前供花（3 款实拍透明花瓶 · 24 小时保鲜）**、**法宝供书（4 部佛经 · 7 日清供 + 点击展卷诵经）**
+          - **108 支原创灵感签**：三殿各 36 支（摇竹签筒 + 3D 掷筊 + 宣纸签卷），支持在安卓 App 内**一键保存高清签卡至手机相册**（\`Pictures/LotusSanctuary\`）
+          - **离线佛曲与念咒**：内置 6 首离线禅乐 + 支持从手机本地导入 MP3 / WAV / M4A 唱诵 + 108 遍念珠圆环（木鱼 / 颂钵）
+          - **隐私优先**：所有香火、供花、供书、签文与祈愿功德簿记录均仅保存在本机设备
+
+          ### 安装说明
+          - **Android 手机**（Android 7.0 – 15）：下载 \`LotusSanctuary-v${VERSION}.apk\` 点击安装（如系统提示「未知来源应用」，允许浏览器/文件管理器安装即可）
+          - **iPhone / iPad / 电脑桌面**：访问在线版 https://nnick5.github.io/lotus-sanctuary/ ，使用浏览器「添加到主屏幕 / 安装应用」即可离线全屏使用
+
+          ### 校验信息
+          - 包名：\`io.github.nnick5.lotussanctuary\`
+          - 签名：APK Signature Scheme v2 + v3
+          - SHA-256：\`${SHA}\`
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --title "净莲电子佛堂 v${VERSION} · 安卓离线 App（三殿 + 供花供书）" --notes-file "$NOTES_FILE" --latest
+          else
+            gh release create "$TAG" "$APK" \
+              --target feat/green-tara-launch \
+              --latest \
+              --title "净莲电子佛堂 v${VERSION} · 安卓离线 App（三殿 + 供花供书）" \
+              --notes-file "$NOTES_FILE"
+          fi

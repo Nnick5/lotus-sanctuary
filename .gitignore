@@ -3,3 +3,10 @@ Thumbs.db
 node_modules/
 *.log
 .vscode/
+build/
+dist/
+android/.keystore/
+*.apk
+*.idsig
+*.jks
+*.keystore

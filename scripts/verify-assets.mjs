@@ -129,12 +129,25 @@ if (offerings) {
   console.log(`Offerings verified: ${offerings.flowers?.length} flowers, ${offerings.books?.length} sutras`);
 }
 
-// 4. Validate static UI & manifest assets
+// 4. Validate static UI & PWA manifest assets
 checkAsset('assets/ui/lot-cylinder.png', 'ui.lot-cylinder');
+checkAsset('assets/ui/icon-180.png', 'pwa.icon-180');
 checkAsset('assets/ui/icon-192.png', 'pwa.icon-192');
 checkAsset('assets/ui/icon-512.png', 'pwa.icon-512');
+checkAsset('assets/ui/icon-maskable-512.png', 'pwa.icon-maskable-512');
+checkAsset('sw.js', 'pwa.service-worker');
 checkAsset('design-system/lotus-sanctuary/tokens.css', 'design-system.tokens');
 checkAsset('index.html', 'entry.html');
+
+const manifest = readJson('manifest.webmanifest');
+if (manifest) {
+  if (!manifest.name || !manifest.short_name || !Array.isArray(manifest.icons) || manifest.icons.length < 3) {
+    fail('manifest.webmanifest missing required PWA fields or icons');
+  } else {
+    for (const ic of manifest.icons) checkAsset(ic.src, `manifest.icon:${ic.sizes}`);
+    console.log(`PWA manifest verified: ${manifest.icons.length} icons, ${manifest.shortcuts?.length || 0} shortcuts`);
+  }
+}
 
 if (errors > 0) {
   console.error(`\nVerification FAILED with ${errors} error(s).`);

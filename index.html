@@ -4,11 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>净莲电子佛堂 · 绿度母殿 | Lotus Sanctuary</title>
-  <meta name="description" content="净莲电子佛堂（Lotus Sanctuary）是一座电影级沉浸式在线电子佛庙。首座开放绿度母殿，支持诚心上香、供酥油灯、聆听佛曲禅音、摇签掷筊求签与 108 遍念咒计数。">
+  <meta name="description" content="净莲电子佛堂（Lotus Sanctuary）是一座电影级沉浸式在线电子佛庙，含绿度母殿、黑财神殿与观音宝殿，支持离线参拜、上香、供灯、供花、供书、佛曲、求签掷筊与 108 遍念咒。">
   <meta name="theme-color" content="#080c0a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="净莲佛堂">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/ui/icon-192.png">
-  <link rel="apple-touch-icon" href="assets/ui/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/ui/icon-180.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -479,6 +483,20 @@
     </div>
     <div class="modal-body scroll-area">
       <div id="temple-card-list"></div>
+      <section id="app-download-card" class="app-download-card" aria-label="下载离线客户端">
+        <div class="app-download-title">下载离线客户端</div>
+        <p class="app-download-desc">支持安卓手机安装包（APK，离线可用）及 iPhone / 电脑桌面安装。</p>
+        <div class="app-download-actions">
+          <a id="btn-download-apk" class="btn-primary" href="https://github.com/Nnick5/lotus-sanctuary/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span data-icon="download"></span>
+            <span>下载安卓 App（APK）</span>
+          </a>
+          <button id="btn-install-pwa" type="button" class="btn-secondary" style="display:none">
+            <span>添加到手机主屏 / 电脑桌面</span>
+          </button>
+        </div>
+        <p id="ios-pwa-hint" class="ios-pwa-hint" style="display:none">iPhone / iPad：点击浏览器底部「分享」按钮，选择「添加到主屏幕」即可如 App 般全屏离线参拜。</p>
+      </section>
       <p class="field-hint" style="margin-top:0.8rem;line-height:1.65">本网站采用数据驱动的多佛殿架构：后续只需补充圣像素材与签文 JSON，即可在「诸佛宝殿」中无缝新增下一座殿堂。</p>
     </div>
   </aside>

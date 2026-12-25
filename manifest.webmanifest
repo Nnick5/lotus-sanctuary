@@ -1,22 +1,54 @@
 {
+  "id": "./",
   "name": "净莲电子佛堂 · Lotus Sanctuary",
   "short_name": "净莲佛堂",
-  "description": "电影级沉浸式在线电子佛庙，首座开放绿度母殿，支持上香、供灯、放佛曲、求签掷筊与念咒计数。",
+  "description": "电影级写实在线电子佛庙，含绿度母殿、黑财神殿与观音宝殿，支持离线参拜、诚心上香、七灯供养、佛前供花、法宝供书、108 支灵感签与禅乐念咒。",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#080C0A",
   "theme_color": "#080C0A",
   "lang": "zh-Hans",
+  "categories": ["lifestyle", "health"],
   "icons": [
     {
       "src": "assets/ui/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "assets/ui/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/ui/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "绿度母殿",
+      "short_name": "绿度母殿",
+      "url": "./?temple=green-tara",
+      "icons": [{ "src": "assets/ui/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "黑财神殿（六臂大黑天）",
+      "short_name": "黑财神殿",
+      "url": "./?temple=mahakala",
+      "icons": [{ "src": "assets/ui/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "观音宝殿",
+      "short_name": "观音宝殿",
+      "url": "./?temple=avalokiteshvara",
+      "icons": [{ "src": "assets/ui/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

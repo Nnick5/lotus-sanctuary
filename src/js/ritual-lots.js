@@ -551,9 +551,24 @@ export class LotsRitual {
     ctx.fillText(this.app.currentTemple.mantra.sanskrit, W / 2, H - 74);
 
     const slipTitle = this.app.lotsData?.title || this.app.currentTemple.name;
+    const filename = `${slipTitle}-${lot.label}-${lot.title}.png`;
+    const dataUrl = canvas.toDataURL('image/png');
+
+    if (window.LotusNativeApp && typeof window.LotusNativeApp.saveImageBase64 === 'function') {
+      try {
+        const res = window.LotusNativeApp.saveImageBase64(dataUrl, filename);
+        if (res === 'ok') {
+          this.app.showToast('已保存高清签卡至手机相册', 2800);
+          return;
+        }
+      } catch (err) {
+        console.warn('Native image save failed, falling back to browser download:', err);
+      }
+    }
+
     const link = document.createElement('a');
-    link.download = `${slipTitle}-${lot.label}-${lot.title}.png`;
-    link.href = canvas.toDataURL('image/png');
+    link.download = filename;
+    link.href = dataUrl;
     link.click();
     this.app.showToast('已保存高清签卡 PNG', 2600);
   }

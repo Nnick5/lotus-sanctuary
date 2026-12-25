@@ -1,12 +1,13 @@
 {
   "name": "lotus-sanctuary",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "净莲电子佛堂 · Lotus Sanctuary — 电影级沉浸式电子佛庙（首座：绿度母殿）",
+  "description": "净莲电子佛堂 · Lotus Sanctuary — 电影级沉浸式电子佛庙（三殿 + 供花供书 + 离线 PWA 与 Android APK）",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "verify": "node scripts/verify-assets.mjs",
-    "check": "npm run verify && npm test"
+    "check": "npm run verify && npm test",
+    "build:apk": "bash scripts/build-apk.sh"
   }
 }

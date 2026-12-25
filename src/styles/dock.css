@@ -1,7 +1,7 @@
 /* Top Hall Plaque, Mantra Ribbon, Bottom Ritual Dock & Zen Mode */
 .top-bar {
   position: fixed;
-  top: max(14px, env(safe-area-inset-top));
+  top: max(14px, env(safe-area-inset-top), var(--native-inset-top, 0px));
   left: max(16px, env(safe-area-inset-left));
   right: max(16px, env(safe-area-inset-right));
   z-index: var(--z-chrome);
@@ -160,7 +160,7 @@ body.has-toast .mantra-ribbon {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  bottom: max(14px, env(safe-area-inset-bottom), var(--native-inset-bottom, 0px));
   z-index: var(--z-chrome);
   display: flex;
   justify-content: center;

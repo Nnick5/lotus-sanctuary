@@ -70,6 +70,7 @@ class LotusSanctuaryApp {
 
     this.applyLighting(this.state.lighting || 'night', false);
     this._bindChrome();
+    this._initAppRuntime();
     this.stage.start();
   }
 
@@ -326,6 +327,77 @@ class LotusSanctuaryApp {
 
   showToast(msg, duration = 3000) {
     this.panels?.showToast(msg, duration);
+  }
+
+  _initAppRuntime() {
+    const isNative = Boolean(window.LotusNativeApp) || window.location.hostname === 'appassets.androidplatform.net';
+    const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const downloadCard = document.getElementById('app-download-card');
+    const installBtn = document.getElementById('btn-install-pwa');
+    const iosHint = document.getElementById('ios-pwa-hint');
+
+    if (downloadCard && (isNative || isStandalone)) {
+      downloadCard.style.display = 'none';
+    } else if (iosHint && !isNative && !isStandalone) {
+      const ua = navigator.userAgent || '';
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIos) iosHint.style.display = 'block';
+    }
+
+    // Native Android hardware/gesture back button integration
+    window.__lotusHandleBack = () => {
+      if (document.querySelector('.modal-backdrop.is-open')) {
+        this.closeAllModals();
+        return true;
+      }
+      if (document.querySelector('.drawer-panel.is-open')) {
+        this.closeAllDrawers();
+        return true;
+      }
+      if (this.chant?.isOpen) {
+        this.chant.close();
+        return true;
+      }
+      if (document.body.classList.contains('zen-mode')) {
+        this.toggleZen(false);
+        return true;
+      }
+      return false;
+    };
+
+    // PWA install prompt & offline Service Worker (web only; APK already bundles all assets locally)
+    if (!isNative && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.style.display = 'inline-flex';
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        if (installBtn) installBtn.style.display = 'none';
+        if (downloadCard) downloadCard.style.display = 'none';
+        this.showToast('净莲佛堂已安装至桌面，离线亦可参拜', 3200);
+      });
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          try {
+            await deferredPrompt.userChoice;
+          } catch {
+            // Ignore dismissed prompt errors
+          }
+          deferredPrompt = null;
+          installBtn.style.display = 'none';
+        });
+      }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('Service Worker registration skipped:', err);
+        });
+      }
+    }
   }
 
   persist() {
